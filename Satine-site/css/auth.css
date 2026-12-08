@@ -1,0 +1,372 @@
+/* Базові скидання та змінні кольорів SATINÉ */
+:root {
+  --bg-main: #F3EFE6;
+  --text-dark: #302F28;
+  --olive: #606348;
+  --focus-bg: #FAF7F0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.auth-body {
+  font-family: 'Alegreya SC', serif;
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  line-height: 1.4;
+}
+
+.auth-main {
+  min-height: 100vh;
+  padding: 64px 0;
+  background-color: var(--bg-main);
+}
+
+.auth-container {
+  max-width: 682px;
+  margin: 0 auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.auth-top-bar {
+  text-align: left;
+  margin-bottom: 16px;
+}
+/* Іконка профілю зверху (голова + плечі) */
+.auth-avatar {
+  width: 113px;
+  margin: 0 auto 32px;
+}
+
+.auth-avatar-head {
+  width: 64px;
+  height: 69px;
+  margin: 0 auto 6px;
+  background-color: var(--bg-main);
+  border: 5px solid var(--olive);
+  border-radius: 50%;
+}
+
+.auth-avatar-body {
+  width: 113px;
+  height: 58px;
+  margin: 0 auto;
+  background-color: var(--bg-main);
+  border: 5px solid var(--olive);
+  border-radius: 56px 56px 14px 14px;
+}
+
+/* Кругла кнопка-стрілочка у лівому верхньому куті */
+.back-circle-btn {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--olive);
+  border-radius: 50%;
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.back-circle-arrow {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 24px;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+/* Протилежні кольори при наведенні, натисканні або перемиканні */
+.back-circle-btn:hover,
+.back-circle-btn:focus-visible,
+.back-circle-btn:active,
+.back-circle-btn.is-toggled {
+  background-color: var(--olive);
+  border-color: var(--bg-main);
+  color: var(--bg-main);
+  outline: none;
+}
+
+/* Перемикач вкладок: "Увійти" / "Реєстрація" */
+.auth-tabs {
+  width: 100%;
+  max-width: 682px;
+  height: 97px;
+  margin: 0 auto 48px;
+  background-color: var(--bg-main);
+  border: 5px solid var(--olive);
+  border-radius: 29px;
+  padding: 0;
+  font-size: 0;
+  overflow: hidden;
+}
+
+.auth-tab {
+  display: inline-block;
+  vertical-align: middle;
+  width: 50%;
+  height: 100%;
+  line-height: 87px;
+  font-family: 'Alegreya SC', serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--text-dark);
+  background-color: transparent;
+  border-radius: 22px;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.auth-tab:hover,
+.auth-tab:focus-visible {
+  color: var(--olive);
+  outline: none;
+}
+
+.auth-tab.auth-tab-active {
+  background-color: var(--olive);
+  color: var(--bg-main);
+}
+
+.auth-tab.auth-tab-active:hover,
+.auth-tab.auth-tab-active:focus-visible {
+  color: var(--bg-main);
+}
+
+/* Панелі форм */
+.auth-panel {
+  display: none;
+}
+
+.auth-panel.auth-panel-active {
+  display: block;
+}
+
+.auth-form {
+  margin: 0 auto;
+}
+
+.auth-field-wrap {
+  margin-bottom: 24px;
+}
+
+
+
+/* Поля вводу */
+.auth-input {
+  display: block;
+  width: 396px;
+  max-width: 100%;
+  height: 58px;
+  margin: 0 auto;
+  padding: 0 24px;
+  background-color: var(--bg-main);
+  border: 5px solid var(--olive);
+  border-radius: 29px;
+  font-family: 'Alegreya SC', serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--text-dark);
+  text-align: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.auth-input-narrow {
+  width: 241px;
+  height: 49px;
+  font-size: 20px;
+}
+
+.auth-input::placeholder {
+  color: var(--text-dark);
+  opacity: 1;
+}
+
+.auth-input:focus {
+  outline: none;
+  background-color: var(--focus-bg);
+  border-color: var(--text-dark);
+}
+
+/* Обгортка поля пароля з кнопкою-оком */
+.auth-password-box {
+  position: relative;
+  width: 396px;
+  max-width: 100%;
+  height: 58px;
+  margin: 0 auto;
+  background-color: var(--bg-main);
+  border: 5px solid var(--olive);
+  border-radius: 29px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.auth-password-box.auth-input-narrow {
+  width: 241px;
+  height: 49px;
+}
+
+.auth-password-box:focus-within {
+  background-color: var(--focus-bg);
+  border-color: var(--text-dark);
+}
+
+.auth-password-input {
+  width: 100%;
+  height: 100%;
+  padding: 0 46px 0 18px;
+  border: none;
+  background: transparent;
+  font-family: 'Alegreya SC', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--text-dark);
+  text-align: center;
+}
+
+.auth-password-input::placeholder {
+  color: var(--text-dark);
+  opacity: 1;
+}
+
+/* Edge малює своє «око», ховаємо */
+.auth-password-input::-ms-reveal,
+.auth-password-input::-ms-clear {
+  display: none;
+}
+
+.auth-password-input:focus {
+  outline: none;
+}
+
+.auth-eye-btn {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--text-dark);
+  cursor: pointer;
+  line-height: 0;
+  transition: color 0.2s ease;
+}
+
+.auth-eye-btn:hover,
+.auth-eye-btn:focus-visible {
+  color: var(--olive);
+  outline: none;
+}
+
+.is-hidden {
+  display: none;
+}
+
+
+/* Селектор за атрибутом для паролів */
+.auth-form input[type="password"] {
+  letter-spacing: 1px;
+}
+
+/* Кнопка відправки форми */
+.auth-submit-wrap {
+  margin-top: 32px;
+}
+
+.auth-submit-btn {
+  display: block;
+  width: 396px;
+  max-width: 100%;
+  height: 58px;
+  margin: 0 auto;
+  padding: 0 24px;
+  background-color: var(--olive);
+  border: 5px solid var(--olive);
+  border-radius: 29px;
+  font-family: 'Alegreya SC', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--bg-main);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.auth-submit-btn:hover,
+.auth-submit-btn:focus-visible {
+  background-color: var(--text-dark);
+  border-color: var(--text-dark);
+  color: var(--bg-main);
+  outline: none;
+}
+
+/* Адаптивність */
+@media (max-width: 640px) {
+  .back-circle-btn {
+    top: 14px;
+    left: 14px;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .auth-main {
+    padding: 44px 0 72px;
+  }
+
+  .auth-tabs {
+    height: auto;
+    border-radius: 24px;
+    padding: 6px;
+  }
+
+  .auth-tab {
+    display: block;
+    width: 100%;
+    height: 56px;
+    line-height: 56px;
+    font-size: 24px;
+  }
+
+  .auth-input,
+  .auth-input-narrow,
+  .auth-password-box,
+  .auth-submit-btn {
+    width: 100%;
+    height: 54px;
+    font-size: 18px;
+  }
+}
+
+.auth-status {
+  max-width: 396px;
+  min-height: 22px;
+  margin: 18px auto 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.auth-status.is-error {
+  color: #8B2E2E;
+}
+
+.auth-status.is-success {
+  color: #4A4D37;
+}

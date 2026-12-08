@@ -1,0 +1,436 @@
+/* Стилі сторінки кошика SATINÉ (вирівнювання засобами box model) */
+:root {
+  --cart-bg: #F3EFE6;
+  --cart-ink: #302F28;
+  --cart-placeholder: #D9D9D9;
+}
+
+.cart-body {
+  background-color: var(--cart-bg);
+  color: var(--cart-ink);
+  font-family: 'Alegreya SC', serif;
+}
+
+.cart-main {
+  padding: 44px 0 96px;
+  background-color: var(--cart-bg);
+}
+
+.cart-container {
+  max-width: 1280px;
+}
+
+/* Заголовок "Кошик" */
+.cart-heading {
+  font-family: 'Alegreya SC', serif;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 65px;
+  text-align: center;
+  color: var(--cart-ink);
+  margin-bottom: 12px;
+}
+
+/* Шапка колонок "Продукт" та "Разом" */
+.cart-table-head {
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(48, 47, 40, 0.25);
+  font-family: 'Alegreya SC', serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 27px;
+  color: var(--cart-ink);
+}
+
+.cart-head-product {
+  float: left;
+}
+
+.cart-head-total {
+  float: right;
+  margin-right: 12px;
+}
+
+/* Рядок товару */
+.cart-item-row {
+  padding: 36px 0 40px;
+  border-bottom: 1px solid rgba(48, 47, 40, 0.16);
+}
+
+.cart-item-left {
+  float: left;
+  width: 68%;
+}
+
+.cart-item-thumb {
+  float: left;
+  width: 300px;
+  height: 300px;
+  margin-right: 64px;
+  background-color: var(--cart-placeholder);
+  overflow: hidden;
+}
+
+.cart-item-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-item-details {
+  float: left;
+  width: 320px;
+}
+
+.cart-item-title {
+  font-family: 'Alegreya SC', serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 27px;
+  color: var(--cart-ink);
+  margin-bottom: 224px;
+}
+
+.cart-item-title a {
+  color: var(--cart-ink);
+}
+
+.cart-item-title a:hover,
+.cart-item-title a:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}
+
+/* Лічильник кількості */
+.cart-qty-box {
+  width: 152px;
+  height: 48px;
+  padding: 9px 12px;
+  background-color: var(--cart-bg);
+  border: 1px solid var(--cart-ink);
+  text-align: center;
+}
+
+.cart-qty-btn {
+  float: left;
+  width: 24px;
+  height: 28px;
+  line-height: 26px;
+  background: transparent;
+  border: none;
+  font-family: 'Alegreya SC', serif;
+  font-size: 20px;
+  color: var(--cart-ink);
+  cursor: pointer;
+}
+
+.cart-qty-btn:last-child {
+  float: right;
+}
+
+.cart-qty-value {
+  display: inline-block;
+  line-height: 28px;
+  font-family: 'Alegreya SC', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--cart-ink);
+}
+
+/* Права частина рядка: ціна та кнопка видалення */
+.cart-item-right {
+  float: right;
+  width: 30%;
+  padding-top: 252px;
+  text-align: right;
+}
+
+.cart-item-price {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 24px;
+  font-family: 'Alegreya SC', serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 27px;
+  color: var(--cart-ink);
+}
+
+.cart-remove-pill {
+  display: inline-block;
+  vertical-align: middle;
+  width: 86px;
+  height: 44px;
+  line-height: 38px;
+  text-align: center;
+  background-color: var(--cart-bg);
+  border: 2px solid var(--cart-ink);
+  border-radius: 22px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--cart-ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cart-remove-pill:hover,
+.cart-remove-pill:focus-visible {
+  background-color: var(--cart-ink);
+  color: var(--cart-bg);
+  outline: none;
+}
+
+/* Блок "Оберіть тестер у подарунок" */
+.cart-gift-section {
+  padding-top: 32px;
+  margin-bottom: 64px;
+}
+
+.cart-gift-title {
+  font-family: 'Alegreya SC', serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 27px;
+  color: var(--cart-ink);
+  margin-bottom: 20px;
+}
+
+.cart-gift-left {
+  float: left;
+  width: 55%;
+}
+
+.cart-gift-thumb {
+  float: left;
+  width: 70px;
+  height: 70px;
+  margin: 15px 24px 15px 14px;
+  background-color: var(--cart-placeholder);
+  overflow: hidden;
+}
+
+.cart-gift-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-gift-desc-box {
+  float: left;
+  width: 420px;
+  max-width: calc(100% - 108px);
+  min-height: 100px;
+  padding: 16px 20px;
+  background-color: var(--cart-bg);
+  border: 1px solid var(--cart-ink);
+}
+
+.cart-gift-desc {
+  font-family: 'Alegreya SC', serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 27px;
+  color: var(--cart-ink);
+  margin-bottom: 8px;
+}
+
+.cart-gift-select {
+  width: 100%;
+  padding: 6px 10px;
+  background-color: var(--cart-bg);
+  border: 1px solid var(--cart-ink);
+  font-family: 'Alegreya SC', serif;
+  font-size: 16px;
+  color: var(--cart-ink);
+}
+
+.cart-gift-right {
+  float: right;
+  width: 43%;
+  text-align: right;
+}
+
+.cart-gift-price {
+  font-family: 'Alegreya SC', serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 27px;
+  color: var(--cart-ink);
+  margin-bottom: 14px;
+}
+
+.cart-total-summary {
+  display: inline-block;
+  max-width: 490px;
+  text-align: left;
+  font-family: 'Alegreya SC', serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 27px;
+  color: var(--cart-ink);
+}
+
+.cart-total-label {
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+/* Кнопки дій — чітке центрування тексту */
+.cart-actions {
+  text-align: center;
+}
+
+.cart-btn {
+  display: block;
+  width: 396px;
+  max-width: 100%;
+  height: 58px;
+  margin: 0 auto 28px;
+  border-radius: 29px;
+  font-family: 'Alegreya SC', serif;
+  font-size: 20px;
+  font-weight: 400;
+  text-align: center;
+  text-decoration: none;
+}
+
+.cart-btn-primary {
+  line-height: 48px;
+  background-color: var(--cart-ink);
+  border: 5px solid var(--cart-ink);
+  color: var(--cart-bg);
+}
+
+.cart-btn-primary:hover,
+.cart-btn-primary:focus-visible {
+  opacity: 0.92;
+  outline: none;
+}
+
+.cart-btn-secondary {
+  position: relative;
+  line-height: 54px;
+  background-color: var(--cart-bg);
+  border: 2px solid var(--cart-ink);
+  color: var(--cart-ink);
+}
+
+.cart-btn-secondary:hover,
+.cart-btn-secondary:focus-visible {
+  background-color: rgba(48, 47, 40, 0.06);
+  outline: none;
+}
+
+.cart-back-arrow {
+  position: absolute;
+  left: 44px;
+  top: 0;
+  line-height: 54px;
+  font-size: 22px;
+  color: #000000;
+}
+
+.cart-btn-label {
+  display: inline-block;
+  line-height: 54px;
+}
+
+/* Порожній стан кошика */
+.cart-empty-box {
+  padding: 52px 24px 20px;
+  text-align: center;
+  border-top: 1px solid rgba(48, 47, 40, 0.25);
+}
+
+.cart-empty-title {
+  font-family: 'Alegreya SC', serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 36px;
+  color: var(--cart-ink);
+  margin-bottom: 12px;
+}
+
+.cart-empty-text {
+  max-width: 520px;
+  margin: 0 auto 40px;
+  font-family: 'Alegreya SC', serif;
+  font-size: 20px;
+  line-height: 27px;
+  color: var(--cart-ink);
+}
+
+/* Адаптивність */
+@media (max-width: 1100px) {
+  .cart-item-left,
+  .cart-item-right,
+  .cart-gift-left,
+  .cart-gift-right {
+    float: none;
+    width: 100%;
+    text-align: left;
+  }
+
+  .cart-item-thumb {
+    margin-right: 32px;
+  }
+
+  .cart-item-details {
+    width: auto;
+    overflow: hidden;
+  }
+
+  .cart-item-title {
+    margin-bottom: 36px;
+  }
+
+  .cart-item-right {
+    padding-top: 24px;
+  }
+
+  .cart-gift-left {
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cart-heading {
+    font-size: 36px;
+    line-height: 46px;
+  }
+
+  .cart-item-thumb {
+    float: none;
+    width: 100%;
+    max-width: 300px;
+    height: 260px;
+    margin: 0 0 20px;
+  }
+
+  .cart-item-details {
+    float: none;
+    width: 100%;
+  }
+
+  .cart-item-title {
+    margin-bottom: 18px;
+  }
+
+  .cart-gift-thumb {
+    float: none;
+    margin: 0 0 12px;
+  }
+
+  .cart-gift-desc-box {
+    float: none;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .cart-back-arrow {
+    left: 22px;
+  }
+}

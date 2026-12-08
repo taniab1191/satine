@@ -1,0 +1,426 @@
+/* Стилі сторінки оформлення замовлення SATINÉ (вирівнювання через box model) */
+:root {
+  --chk-bg: #F3EFE6;
+  --chk-ink: #302F28;
+  --chk-olive: #606348;
+  --chk-card: #EBE6DA;
+  --chk-placeholder: #D9D9D9;
+}
+
+.checkout-body {
+  background-color: var(--chk-bg);
+  color: var(--chk-ink);
+  font-family: 'Alegreya SC', serif;
+}
+
+.checkout-main {
+  padding: 44px 0 96px;
+  background-color: var(--chk-bg);
+}
+
+.checkout-container {
+  max-width: 1280px;
+}
+
+.checkout-heading {
+  font-family: 'Alegreya SC', serif;
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--chk-ink);
+  margin-bottom: 40px;
+}
+
+/* Двоколонкова сітка через float */
+.checkout-form-col {
+  float: left;
+  width: 61%;
+}
+
+.checkout-summary-col {
+  float: right;
+  width: 35%;
+}
+
+/* Секції форми */
+.checkout-fieldset {
+  border: 1px solid rgba(48, 47, 40, 0.35);
+  padding: 24px 28px 28px;
+  margin-bottom: 28px;
+  background-color: var(--chk-bg);
+}
+
+.checkout-legend {
+  padding: 0 10px;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--chk-ink);
+}
+
+.checkout-row {
+  margin-bottom: 18px;
+}
+
+.checkout-half {
+  float: left;
+  width: 48%;
+}
+
+.checkout-half:last-child {
+  float: right;
+}
+
+.checkout-group {
+  margin-bottom: 18px;
+}
+
+.checkout-label {
+  display: block;
+  font-size: 18px;
+  line-height: 1.3;
+  margin-bottom: 6px;
+  color: var(--chk-ink);
+}
+
+.checkout-input {
+  width: 100%;
+  height: 46px;
+  padding: 10px 14px;
+  background-color: #FAF8F3;
+  border: 1px solid var(--chk-ink);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  color: var(--chk-ink);
+}
+
+.checkout-input:focus {
+  outline: 2px solid var(--chk-olive);
+  border-color: var(--chk-olive);
+}
+
+.checkout-textarea {
+  height: auto;
+  resize: vertical;
+}
+
+/* Радіокнопки та чекбокс */
+.checkout-radio-card {
+  display: block;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--chk-ink);
+  background-color: #FAF8F3;
+  cursor: pointer;
+}
+
+.checkout-radio-card input[type="radio"] {
+  margin-right: 10px;
+  accent-color: var(--chk-olive);
+}
+
+.checkout-radio-title {
+  font-size: 18px;
+  color: var(--chk-ink);
+}
+
+.checkout-checkbox-row {
+  display: block;
+  margin-top: 14px;
+  font-size: 17px;
+  color: var(--chk-ink);
+  cursor: pointer;
+}
+
+.checkout-checkbox-row input[type="checkbox"] {
+  margin-right: 8px;
+  accent-color: var(--chk-olive);
+}
+
+/* Кнопки під формою */
+.checkout-form-actions {
+  margin-top: 28px;
+}
+
+.checkout-back-btn {
+  float: left;
+  height: 54px;
+  line-height: 50px;
+  padding: 0 26px;
+  border: 2px solid var(--chk-ink);
+  border-radius: 27px;
+  font-size: 19px;
+  color: var(--chk-ink);
+  background-color: var(--chk-bg);
+}
+
+.checkout-back-btn:hover,
+.checkout-back-btn:focus-visible {
+  background-color: rgba(48, 47, 40, 0.07);
+  outline: none;
+}
+
+.checkout-submit-btn {
+  float: right;
+  height: 54px;
+  padding: 0 36px;
+  border: 2px solid var(--chk-ink);
+  border-radius: 27px;
+  background-color: var(--chk-ink);
+  color: var(--chk-bg);
+  font-family: 'Alegreya SC', serif;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.checkout-submit-btn:hover,
+.checkout-submit-btn:focus-visible {
+  background-color: var(--chk-olive);
+  border-color: var(--chk-olive);
+  outline: none;
+}
+
+.checkout-status {
+  margin-top: 18px;
+  font-size: 19px;
+  color: var(--chk-olive);
+}
+
+/* Права картка підсумку замовлення */
+.checkout-summary-box {
+  border: 1px solid var(--chk-ink);
+  background-color: var(--chk-card);
+  padding: 26px 24px;
+}
+
+.summary-title {
+  font-size: 26px;
+  font-weight: 400;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(48, 47, 40, 0.25);
+}
+
+.summary-item {
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(48, 47, 40, 0.18);
+}
+
+.summary-thumb {
+  float: left;
+  width: 78px;
+  height: 78px;
+  margin-right: 16px;
+  background-color: var(--chk-placeholder);
+  object-fit: cover;
+}
+
+.summary-item-info {
+  overflow: hidden;
+}
+
+.summary-item-name {
+  font-size: 19px;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+.summary-item-meta {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  color: rgba(48, 47, 40, 0.78);
+  margin-bottom: 6px;
+}
+
+.summary-item-price {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Блок промокоду */
+.summary-promo {
+  margin-bottom: 22px;
+}
+
+.summary-promo-input {
+  float: left;
+  width: 62%;
+  height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--chk-ink);
+  background-color: #FAF8F3;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+}
+
+.summary-promo-btn {
+  float: right;
+  width: 35%;
+  height: 42px;
+  border: 1px solid var(--chk-ink);
+  background-color: var(--chk-ink);
+  color: var(--chk-bg);
+  font-family: 'Alegreya SC', serif;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.summary-promo-btn:hover,
+.summary-promo-btn:focus-visible {
+  background-color: var(--chk-olive);
+  border-color: var(--chk-olive);
+  outline: none;
+}
+
+/* Підсумкові рядки */
+.summary-totals {
+  border-top: 1px solid rgba(48, 47, 40, 0.3);
+  padding-top: 16px;
+}
+
+.summary-line {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.summary-line-label {
+  float: left;
+}
+
+.summary-line-val {
+  float: right;
+}
+
+.summary-line-total {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(48, 47, 40, 0.3);
+  font-size: 24px;
+  font-weight: 700;
+}
+/* Полноэкранный экран подтверждения заказа */
+.checkout-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background-color: var(--chk-bg);
+  padding: 48px 20px;
+  text-align: center;
+  overflow-y: auto;
+}
+
+.checkout-modal-backdrop[hidden] {
+  display: none;
+}
+
+.checkout-modal-card {
+  max-width: 640px;
+  margin: 12vh auto 0;
+  padding: 48px 36px;
+  border: 1px solid rgba(48, 47, 40, 0.35);
+  background-color: var(--chk-card);
+}
+
+.checkout-modal-brand {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 28px;
+  color: var(--chk-olive);
+  margin-bottom: 14px;
+}
+
+.checkout-modal-title {
+  font-family: 'Alegreya SC', serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--chk-ink);
+  margin-bottom: 16px;
+}
+
+.checkout-modal-text {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--chk-ink);
+  margin-bottom: 32px;
+}
+
+.checkout-modal-home-btn {
+  display: inline-block;
+  min-width: 280px;
+  height: 54px;
+  line-height: 50px;
+  padding: 0 32px;
+  border: 2px solid var(--chk-ink);
+  border-radius: 27px;
+  background-color: var(--chk-ink);
+  color: var(--chk-bg);
+  font-family: 'Alegreya SC', serif;
+  font-size: 20px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.checkout-modal-home-btn:hover,
+.checkout-modal-home-btn:focus-visible {
+  background-color: var(--chk-olive);
+  border-color: var(--chk-olive);
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  .checkout-modal-card {
+    margin-top: 6vh;
+    padding: 32px 20px;
+  }
+
+  .checkout-modal-title {
+    font-size: 26px;
+  }
+
+  .checkout-modal-home-btn {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Адаптивність */
+@media (max-width: 980px) {
+  .checkout-form-col,
+  .checkout-summary-col {
+    float: none;
+    width: 100%;
+  }
+
+  .checkout-summary-col {
+    margin-top: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .checkout-heading {
+    font-size: 34px;
+  }
+
+  .checkout-half,
+  .checkout-half:last-child {
+    float: none;
+    width: 100%;
+  }
+
+  .checkout-half:first-child {
+    margin-bottom: 16px;
+  }
+
+  .checkout-back-btn,
+  .checkout-submit-btn {
+    float: none;
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+}

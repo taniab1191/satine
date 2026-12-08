@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SATINÉ — Вхід та реєстрація</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body">
+
+  <main class="auth-main auth-main-clean" role="main">
+    <div class="auth-container">
+        <a
+        href="index.html"
+        class="back-circle-btn"
+        id="back-home-btn"
+        aria-label="Повернутися на головну сторінку"
+        title="На головну"
+        >
+  <span class="back-circle-arrow" aria-hidden="true">&#8592;</span>
+</a>
+
+      <!-- Іконка профілю зверху -->
+      <div class="auth-avatar" aria-hidden="true">
+        <div class="auth-avatar-head"></div>
+        <div class="auth-avatar-body"></div>
+      </div>
+
+      <!-- Перемикач вкладок: Увійти / Реєстрація -->
+      <div class="auth-tabs" role="tablist" aria-label="Режим входу або реєстрації">
+        <a href="#login" id="tab-login" class="auth-tab auth-tab-active">Увійти</a>
+        <a href="#register" id="tab-register" class="auth-tab">Реєстрація</a>
+      </div>
+
+      <!-- БЛОК ВХОДУ -->
+      <section id="login" class="auth-panel auth-panel-active" aria-labelledby="tab-login">
+        <form class="auth-form" action="account.html" method="get">
+          <div class="auth-field-wrap">
+            <input
+              id="login-contact"
+              name="contact"
+              type="text"
+              class="auth-input auth-input-wide"
+              placeholder="Email або номер телефона"
+              required
+            />
+          </div>
+
+          <!-- У формі входу (#login) -->
+          <div class="auth-field-wrap">
+            <div class="auth-password-box auth-input-narrow">
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                class="auth-password-input"
+                placeholder="Пароль"
+                required
+              />
+              <button
+                type="button"
+                class="auth-eye-btn"
+                data-target="login-password"
+                aria-label="Показати або приховати пароль"
+                aria-pressed="false"
+                title="Показати/приховати пароль"
+              >
+               <svg class="eye-icon eye-open" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                 <path d="M1.5 12C3.8 7.5 7.6 5 12 5C16.4 5 20.2 7.5 22.5 12C20.2 16.5 16.4 19 12 19C7.6 19 3.8 16.5 1.5 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                 <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
+               </svg>
+               <svg class="eye-icon eye-closed" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="display: none;">
+                 <path d="M3 3L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                 <path d="M10.6 5.2C11.1 5.1 11.5 5 12 5C16.4 5 20.2 7.5 22.5 12C21.6 13.8 20.4 15.3 18.9 16.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                 <path d="M6.2 6.8C4.3 8.1 2.7 9.9 1.5 12C3.8 16.5 7.6 19 12 19C13.9 19 15.7 18.5 17.3 17.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+               </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-submit-wrap">
+            <button type="submit" class="auth-submit-btn">Увійти</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- БЛОК РЕЄСТРАЦІЇ -->
+      <section id="register" class="auth-panel" aria-labelledby="tab-register">
+        <form class="auth-form" action="account.html" method="get">
+          <div class="auth-field-wrap">
+            <input
+              id="reg-email"
+              name="email"
+              type="email"
+              class="auth-input auth-input-wide"
+              placeholder="Email"
+              required
+            />
+          </div>
+
+          <div class="auth-field-wrap">
+            <input
+              id="reg-name"
+              name="name"
+              type="text"
+              class="auth-input auth-input-wide"
+              placeholder="Ім’я"
+              required
+            />
+          </div>
+
+          <div class="auth-field-wrap">
+            <input
+              id="reg-phone"
+              name="phone"
+              type="tel"
+              class="auth-input auth-input-wide"
+              placeholder="Телефон"
+              required
+            />
+          </div>
+
+         <!-- У формі входу (#login) -->
+          <div class="auth-field-wrap">
+            <div class="auth-password-box auth-input-wide">
+              <input
+                id="reg-password"
+                name="password"
+                type="password"
+                class="auth-password-input"
+                placeholder="Пароль"
+                required
+              />
+              <button
+                type="button"
+                class="auth-eye-btn"
+                data-target="reg-password"
+                aria-label="Показати або приховати пароль"
+                aria-pressed="false"
+                title="Показати/приховати пароль"
+              >
+               <svg class="eye-icon eye-open" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                 <path d="M1.5 12C3.8 7.5 7.6 5 12 5C16.4 5 20.2 7.5 22.5 12C20.2 16.5 16.4 19 12 19C7.6 19 3.8 16.5 1.5 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                 <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
+               </svg>
+               <svg class="eye-icon eye-closed" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="display: none;">
+                 <path d="M3 3L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                 <path d="M10.6 5.2C11.1 5.1 11.5 5 12 5C16.4 5 20.2 7.5 22.5 12C21.6 13.8 20.4 15.3 18.9 16.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                 <path d="M6.2 6.8C4.3 8.1 2.7 9.9 1.5 12C3.8 16.5 7.6 19 12 19C13.9 19 15.7 18.5 17.3 17.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+               </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-submit-wrap">
+            <button type="submit" class="auth-submit-btn">Зареєструватися</button>
+          </div>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+</body>
+</html>

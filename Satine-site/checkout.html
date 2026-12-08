@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SATINÉ — Оформлення замовлення</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:ital,wght@0,400;0,500;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/checkout.css" />
+</head>
+<body class="checkout-body">
+
+  <!-- Шапка сайту -->
+  <header class="site-header" id="top" role="banner">
+    <div class="container header-box">
+      <a href="index.html" class="brand-logo" aria-label="SATINÉ — головна сторінка">SATINÉ</a>
+
+      <nav class="site-nav" aria-label="Основна навігація">
+        <details class="catalog-dropdown">
+          <summary class="nav-catalog-trigger">Каталог</summary>
+
+          <div class="catalog-mega-panel">
+            <div class="container clearfix">
+              <div class="mega-col">
+                <a href="catalog/face/face.html" class="mega-heading">Для обличчя</a>
+                <ul class="mega-list">
+                  <li><a href="catalog/face/face-cleansing.html">Очищення</a></li>
+                  <li><a href="catalog/face/face-hydration.html">Зволоження</a></li>
+                  <li><a href="catalog/face/face-lip.html">Бальзами для губ</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-col">
+                <a href="catalog/body/body.html" class="mega-heading">Для тіла</a>
+                <ul class="mega-list">
+                  <li><a href="catalog/body/body-wash.html">Гелі для душу та мило</a></li>
+                  <li><a href="catalog/body/body-scrubs.html">Скраби та пілінги</a></li>
+                  <li><a href="catalog/body/body-cream.html">Креми, батери, лосьйони</a></li>
+                  <li><a href="catalog/body/body-tan.html">Крем-загар</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-col">
+                <a href="catalog/hair/hair.html" class="mega-heading">Для волосся</a>
+                <ul class="mega-list">
+                  <li><a href="catalog/hair/hair-shampoo.html">Шампуні</a></li>
+                  <li><a href="catalog/hair/hair-mask.html">Маски та бальзами</a></li>
+                  <li><a href="catalog/hair/hair-oils.html">Олії та термозахист</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-col mega-col-all">
+                <a href="catalog/products.html" class="mega-all-btn">Усі продукти →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <a href="index.html#about">Про нас</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#contacts">Контакти</a>
+      </nav>
+
+      <div class="header-actions" aria-label="Дії користувача">
+        <!-- Іконка кошика -->
+        <a href="cart.html" class="icon-btn icon-only" aria-label="Перейти до кошика" title="Кошик">
+          <svg class="ui-icon" viewBox="0 0 36 32" width="28" height="25" aria-hidden="true">
+            <path d="M11.5 11.5C11.5 5.2 14.5 2 18 2C21.5 2 24.5 5.2 24.5 11.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <polygon points="3,11.5 33,11.5 28.5,29.5 7.5,29.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <line x1="12.5" y1="17.5" x2="12.5" y2="23.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="18" y1="17.5" x2="18" y2="23.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="23.5" y1="17.5" x2="23.5" y2="23.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+        <!-- Єдина кнопка акаунту / входу та реєстрації -->
+        <a href="auth.html" class="icon-btn icon-only" aria-label="Вхід, реєстрація та акаунт" title="Акаунт / Вхід / Реєстрація">
+          <svg class="ui-icon" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+            <circle cx="16" cy="9.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M4 28.5C4 21.8 9.2 18 16 18C22.8 18 28 21.8 28 28.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="checkout-main" role="main">
+    <div class="container checkout-container">
+
+      <h1 class="checkout-heading">Оформлення замовлення</h1>
+
+      <div class="checkout-layout clearfix">
+
+        <!-- Ліва колонка: форма замовлення -->
+        <form class="checkout-form-col" id="checkout-form" action="#" method="post">
+
+          <!-- Крок 1: Контактні дані -->
+          <fieldset class="checkout-fieldset">
+            <legend class="checkout-legend">1. Контактні дані отримувача</legend>
+
+            <div class="checkout-row clearfix">
+              <div class="checkout-half">
+                <label for="chk-firstname" class="checkout-label">Ім'я *</label>
+                <input id="chk-firstname" name="firstname" type="text" class="checkout-input" placeholder="Олена" required />
+              </div>
+              <div class="checkout-half">
+                <label for="chk-lastname" class="checkout-label">Прізвище *</label>
+                <input id="chk-lastname" name="lastname" type="text" class="checkout-input" placeholder="Коваленко" required />
+              </div>
+            </div>
+
+            <div class="checkout-row clearfix">
+              <div class="checkout-half">
+                <label for="chk-phone" class="checkout-label">Телефон *</label>
+                <input id="chk-phone" name="phone" type="tel" class="checkout-input" placeholder="+38 (095) 000-00-00" required />
+              </div>
+              <div class="checkout-half">
+                <label for="chk-email" class="checkout-label">Email *</label>
+                <input id="chk-email" name="email" type="email" class="checkout-input" placeholder="name@example.com" required />
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Крок 2: Доставка -->
+          <fieldset class="checkout-fieldset">
+            <legend class="checkout-legend">2. Доставка</legend>
+
+            <div class="checkout-row clearfix">
+              <div class="checkout-half">
+                <label for="chk-city" class="checkout-label">Місто / населений пункт *</label>
+                <input id="chk-city" name="city" type="text" class="checkout-input" placeholder="м. Київ" required />
+              </div>
+              <div class="checkout-half">
+                <label for="chk-delivery" class="checkout-label">Служба доставки *</label>
+                <select id="chk-delivery" name="delivery_service" class="checkout-input checkout-select">
+                  <option value="np-branch" data-cost="80">Нова Пошта — у відділення (80 UAH)</option>
+                  <option value="np-postomat" data-cost="80">Нова Пошта — у поштомат (80 UAH)</option>
+                  <option value="np-courier" data-cost="120">Нова Пошта — кур'єром (120 UAH)</option>
+                  <option value="ukrposhta" data-cost="60">Укрпошта Стандарт (60 UAH)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="checkout-group">
+              <label for="chk-address" class="checkout-label">Номер відділення, поштомату або адреса *</label>
+              <input id="chk-address" name="address" type="text" class="checkout-input" placeholder="Відділення №12 або вул. Хрещатик, 22" required />
+            </div>
+
+            <div class="checkout-group">
+              <label for="chk-comment" class="checkout-label">Коментар до замовлення</label>
+              <textarea id="chk-comment" name="comment" rows="3" class="checkout-input checkout-textarea" placeholder="Побажання щодо доставки або пакування"></textarea>
+            </div>
+          </fieldset>
+
+          <!-- Крок 3: Оплата -->
+          <fieldset class="checkout-fieldset">
+            <legend class="checkout-legend">3. Спосіб оплати</legend>
+
+            <label class="checkout-radio-card">
+              <input type="radio" name="payment" value="card-online" checked />
+              <span class="checkout-radio-title">Онлайн-оплата карткою (Visa / Mastercard / Apple Pay)</span>
+            </label>
+
+            <label class="checkout-radio-card">
+              <input type="radio" name="payment" value="cod" />
+              <span class="checkout-radio-title">Оплата при отриманні (післяплата)</span>
+            </label>
+
+            <label class="checkout-checkbox-row">
+              <input type="checkbox" name="no_call" value="1" />
+              <span>Не телефонувати для підтвердження, якщо дані заповнені коректно</span>
+            </label>
+          </fieldset>
+
+          <!-- Кнопки дій -->
+          <div class="checkout-form-actions clearfix">
+            <a href="cart.html" class="checkout-back-btn">
+              <span aria-hidden="true">&#8592;</span> Повернутися в кошик
+            </a>
+            <button type="submit" class="checkout-submit-btn">Підтвердити замовлення</button>
+          </div>
+
+          <p class="checkout-status" id="checkout-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <!-- Права колонка: склад замовлення -->
+        <aside class="checkout-summary-col" aria-labelledby="summary-heading">
+          <div class="checkout-summary-box">
+            <h2 id="summary-heading" class="summary-title">Ваше замовлення</h2>
+
+            <!-- Основний товар -->
+            <div id="checkout-items" aria-live="polite"></div>
+
+            <div class="summary-promo clearfix">
+              <label for="chk-promo" class="visually-hidden">Промокод</label>
+              <input id="chk-promo" type="text" class="summary-promo-input" placeholder="Промокод" />
+              <button type="button" class="summary-promo-btn" id="apply-promo-btn">Застосувати</button>
+            </div>
+
+            <!-- Підрахунок -->
+            <div class="summary-totals">
+              <div class="summary-line clearfix">
+                <span class="summary-line-label">Товари</span>
+                <span class="summary-line-val" id="sum-products">0 UAH</span>
+              </div>
+              <div class="summary-line clearfix">
+                <span class="summary-line-label">Доставка</span>
+                <span class="summary-line-val" id="sum-delivery">0 UAH</span>
+              </div>
+              <div class="summary-line summary-line-total clearfix">
+                <span class="summary-line-label">До сплати</span>
+                <span class="summary-line-val" id="sum-total">0 UAH</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Колонтитул -->
+  <footer id="contacts" class="site-footer" role="contentinfo">
+    <div class="container footer-box clearfix">
+      <div class="footer-col footer-brand">
+        <span class="brand-logo">SATINÉ</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>Навігація</h4>
+        <ul class="footer-list">
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="catalog/products.html">Каталог</a></li>
+          <li><a href="index.html#about">Про нас</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="cart.html">Кошик</a></li>
+          <li><a href="account.html">Акаунт</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Контакти</h4>
+        <ul class="footer-list">
+          <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram: @satine_ua</a></li>
+          <li><a href="mailto:satine.ua@gmail.com">Email: satine.ua@gmail.com</a></li>
+          <li><a href="tel:+380954628298">+38(095)4628298</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div class="checkout-modal-backdrop" id="order-success-overlay" role="dialog" aria-modal="true" aria-labelledby="order-success-title" hidden>
+      <div class="checkout-modal-card">
+        <p class="checkout-modal-brand">SATINÉ</p>
+        <h2 class="checkout-modal-title" id="order-success-title">Дякуємо! Ваше замовлення прийнято в обробку.</h2>
+        <p class="checkout-modal-text">
+          Ми зв’яжемося з вами для уточнення деталей або надішлемо інформацію про відправлення.
+        </p>
+        <a href="index.html" class="checkout-modal-home-btn">Повернутися на головну</a>
+      </div>
+    </div>
+
+
+</body>
+</html>

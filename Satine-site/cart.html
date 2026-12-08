@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SATINÉ — Кошик</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:ital,wght@0,400;0,500;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/cart.css" />
+</head>
+<body class="cart-body">
+
+  <!-- Шапка сайту -->
+  <header class="site-header" id="top" role="banner">
+    <div class="container header-box">
+      <a href="index.html" class="brand-logo" aria-label="SATINÉ — головна сторінка">SATINÉ</a>
+
+      <nav class="site-nav" aria-label="Основна навігація">
+        <details class="catalog-dropdown">
+          <summary class="nav-catalog-trigger">Каталог</summary>
+
+          <div class="catalog-mega-panel">
+            <div class="container clearfix">
+              <div class="mega-col">
+                <a href="catalog/face/face.html" class="mega-heading">Для обличчя</a>
+                <ul class="mega-list">
+                  <li><a href="catalog/face/face-cleansing.html">Очищення</a></li>
+                  <li><a href="catalog/face/face-hydration.html">Зволоження</a></li>
+                  <li><a href="catalog/face/face-lip.html">Бальзами для губ</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-col">
+                <a href="catalog/body/body.html" class="mega-heading">Для тіла</a>
+                <ul class="mega-list">
+                  <li><a href="catalog/body/body-wash.html">Гелі для душу та мило</a></li>
+                  <li><a href="catalog/body/body-scrubs.html">Скраби та пілінги</a></li>
+                  <li><a href="catalog/body/body-cream.html">Креми, батери, лосьйони</a></li>
+                  <li><a href="catalog/body/body-tan.html">Крем-загар</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-col">
+                <a href="catalog/hair/hair.html" class="mega-heading">Для волосся</a>
+                <ul class="mega-list">
+                  <li><a href="catalog/hair/hair-shampoo.html">Шампуні</a></li>
+                  <li><a href="catalog/hair/hair-mask.html">Маски та бальзами</a></li>
+                  <li><a href="catalog/hair/hair-oils.html">Олії та термозахист</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-col mega-col-all">
+                <a href="catalog/products.html" class="mega-all-btn">Усі продукти →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <a href="index.html#about">Про нас</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#contacts">Контакти</a>
+      </nav>
+
+      <div class="header-actions" aria-label="Дії користувача">
+        <!-- Іконка кошика -->
+        <a href="cart.html" class="icon-btn icon-only" aria-label="Перейти до кошика" title="Кошик">
+          <svg class="ui-icon" viewBox="0 0 36 32" width="28" height="25" aria-hidden="true">
+            <path d="M11.5 11.5C11.5 5.2 14.5 2 18 2C21.5 2 24.5 5.2 24.5 11.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <polygon points="3,11.5 33,11.5 28.5,29.5 7.5,29.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <line x1="12.5" y1="17.5" x2="12.5" y2="23.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="18" y1="17.5" x2="18" y2="23.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="23.5" y1="17.5" x2="23.5" y2="23.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+        <!-- Єдина кнопка акаунту / входу та реєстрації -->
+        <a href="auth.html" class="icon-btn icon-only" aria-label="Вхід, реєстрація та акаунт" title="Акаунт / Вхід / Реєстрація">
+          <svg class="ui-icon" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+            <circle cx="16" cy="9.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M4 28.5C4 21.8 9.2 18 16 18C22.8 18 28 21.8 28 28.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="cart-main" role="main">
+    <div class="container cart-container">
+
+      <h1 class="cart-heading">Кошик</h1>
+
+<!-- СТАН 1: КОШИК З ТОВАРАМИ -->
+      <div id="cart-filled-view">
+        <div class="cart-table-head clearfix" aria-hidden="true">
+          <span class="cart-head-product">Продукт</span>
+          <span class="cart-head-total">Разом</span>
+        </div>
+
+        <!-- Сюди динамічно рендеряться товари з localStorage -->
+        <div id="cart-items-list"></div>
+
+        <!-- Шаблон картки товару (використовується скриптом cart.js ) -->
+        <template id="cart-item-template">
+        <article class="cart-item-row clearfix" data-unit-price="0">
+          <div class="cart-item-left clearfix">
+            <a href="catalog/products.html" class="cart-item-thumb">
+              <img alt="" class="cart-item-img" />
+            </a>
+
+            <div class="cart-item-details">
+              <h2 class="cart-item-title">
+                <a href="catalog/products.html"></a>
+              </h2>
+
+              <div class="cart-qty-box" role="group" aria-label="Кількість товару">
+                <button type="button" class="cart-qty-btn cart-qty-minus" aria-label="Зменшити кількість">−</button>
+                <span class="cart-qty-value">1</span>
+                <button type="button" class="cart-qty-btn cart-qty-plus" aria-label="Збільшити кількість">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cart-item-right">
+            <span class="cart-item-price">0 UAH</span>
+            <button type="button" class="cart-remove-pill" aria-label="Видалити товар" title="Видалити товар">&times;</button>
+          </div>
+        </article>
+        </template>
+
+        <!-- Блок вибору тестера у подарунок -->
+        <section class="cart-gift-section" aria-labelledby="gift-heading">
+          <h2 id="gift-heading" class="cart-gift-title">Оберіть тестер у подарунок</h2>
+
+          <div class="cart-gift-row clearfix">
+            <div class="cart-gift-left clearfix">
+              <div class="cart-gift-thumb" id="gift-thumb" hidden>
+                <img src="img/try cream.jpg" alt="Тестер Face Cream" class="cart-gift-img" id="gift-img" />
+              </div>
+
+              <div class="cart-gift-desc-box">
+                <p class="cart-gift-desc">Один тестер до замовлення, за бажанням</p>
+                <label for="gift-tester-select" class="visually-hidden">Оберіть тестер</label>
+                <select id="gift-tester-select" class="cart-gift-select">
+                  <option value="">Без тестера</option>
+                  <option value="face-cream">Face Cream (тестер)</option>
+                  <option value="intensive-gel">Intensive Gel Cleanser (тестер)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="cart-gift-right">
+              <p class="cart-gift-price" id="cart-item-subtotal">0 UAH</p>
+              <p class="cart-total-summary">
+                <strong class="cart-total-label">Всього</strong>
+                Податки враховані. Знижки та доставка розраховуються в чекауті.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Кнопки дій внизу -->
+        <div class="cart-actions">
+          <a href="checkout.html" class="cart-btn cart-btn-primary">Оформити замовлення</a>
+
+          <a href="catalog/products.html" class="cart-btn cart-btn-secondary">
+            <span class="cart-back-arrow" aria-hidden="true">&#8592;</span>
+            <span class="cart-btn-label">Продовжити покупки</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- СТАН 2: ПОРОЖНІЙ КОШИК -->
+      <section id="cart-empty-view" class="cart-empty-box" hidden aria-live="polite">
+        <p class="cart-empty-title">Ваш кошик наразі порожній</p>
+        <p class="cart-empty-text">
+          Оберіть засоби догляду в каталозі, щоб додати їх до замовлення.
+        </p>
+
+        <!-- Кнопки дій внизу -->
+        <div class="cart-actions">
+        <a href="catalog/products.html" class="cart-btn cart-btn-primary">Продовжити покупки</a>
+
+        <a href="index.html" class="cart-btn cart-btn-secondary">
+            <span class="cart-back-arrow" aria-hidden="true">&#8592;</span>
+            <span class="cart-btn-label">Повернутися на головну</span>
+        </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Колонтитул -->
+  <footer id="contacts" class="site-footer" role="contentinfo">
+    <div class="container footer-box clearfix">
+      <div class="footer-col footer-brand">
+        <span class="brand-logo">SATINÉ</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>Навігація</h4>
+        <ul class="footer-list">
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="catalog/products.html">Каталог</a></li>
+          <li><a href="index.html#about">Про нас</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="cart.html">Кошик</a></li>
+          <li><a href="account.html">Акаунт</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Контакти</h4>
+        <ul class="footer-list">
+          <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram: @satine_ua</a></li>
+          <li><a href="mailto:satine.ua@gmail.com">Email: satine.ua@gmail.com</a></li>
+          <li><a href="tel:+380954628298">+38(095)4628298</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

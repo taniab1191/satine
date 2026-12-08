@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SATINÉ — Особистий кабінет</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:ital,wght@0,400;0,500;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/account.css" />
+</head>
+<body class="account-body">
+
+  <!-- Шапка сайту -->
+  <header class="site-header" id="top" role="banner">
+    <div class="container header-box">
+      <a href="index.html" class="brand-logo" aria-label="SATINÉ — головна сторінка">SATINÉ</a>
+
+      <nav class="site-nav" aria-label="Основна навігація">
+        <details class="catalog-dropdown">
+          <summary class="nav-catalog-trigger">Каталог</summary>
+
+          <div class="catalog-mega-panel">
+            <div class="container clearfix">
+              <div class="mega-col">
+                <a href="catalog/face/face.html" class="mega-heading">Для обличчя</a>
+                <ul class="mega-list">
+                  <li><a href="catalog/face/face-cleansing.html">Очищення</a></li>
+                  <li><a href="catalog/face/face-hydration.html">Зволоження</a></li>
+                  <li><a href="catalog/face/face-lip.html">Бальзами для губ</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-col">
+                <a href="catalog/body/body.html" class="mega-heading">Для тіла</a>
+                <ul class="mega-list">
+                  <li><a href="catalog/body/body-wash.html">Гелі для душу та мило</a></li>
+                  <li><a href="catalog/body/body-scrubs.html">Скраби та пілінги</a></li>
+                  <li><a href="catalog/body/body-cream.html">Креми, батери, лосьйони</a></li>
+                  <li><a href="catalog/body/body-tan.html">Крем-загар</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-col">
+                <a href="catalog/hair/hair.html" class="mega-heading">Для волосся</a>
+                <ul class="mega-list">
+                  <li><a href="catalog/hair/hair-shampoo.html">Шампуні</a></li>
+                  <li><a href="catalog/hair/hair-mask.html">Маски та бальзами</a></li>
+                  <li><a href="catalog/hair/hair-oils.html">Олії та термозахист</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-col mega-col-all">
+                <a href="catalog/products.html" class="mega-all-btn">Усі продукти →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <a href="index.html#about">Про нас</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#contacts">Контакти</a>
+      </nav>
+
+      <div class="header-actions" aria-label="Дії користувача">
+        <!-- Іконка кошика -->
+        <a href="cart.html" class="icon-btn icon-only" aria-label="Перейти до кошика" title="Кошик">
+          <svg class="ui-icon" viewBox="0 0 36 32" width="28" height="25" aria-hidden="true">
+            <path d="M11.5 11.5C11.5 5.2 14.5 2 18 2C21.5 2 24.5 5.2 24.5 11.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <polygon points="3,11.5 33,11.5 28.5,29.5 7.5,29.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <line x1="12.5" y1="17.5" x2="12.5" y2="23.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="18" y1="17.5" x2="18" y2="23.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="23.5" y1="17.5" x2="23.5" y2="23.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+        <!-- Єдина кнопка акаунту / входу та реєстрації -->
+        <a href="auth.html" class="icon-btn icon-only" aria-label="Вхід, реєстрація та акаунт" title="Акаунт / Вхід / Реєстрація">
+          <svg class="ui-icon" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+            <circle cx="16" cy="9.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M4 28.5C4 21.8 9.2 18 16 18C22.8 18 28 21.8 28 28.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- Підзаголовокна смуга "ОСОБИСТИЙ КАБІНЕТ" -->
+  <div class="account-banner">
+    <div class="container account-banner-inner">
+      <h1 class="account-page-title">Особистий кабінет</h1>
+    </div>
+  </div>
+
+  <main class="account-main" role="main">
+    <div class="container account-container">
+
+      <div class="account-layout clearfix">
+
+        <!-- Ліва колонка: 5 рубрик з іконками -->
+        <aside class="account-sidebar" aria-label="Розділи акаунту">
+          <nav class="account-nav" role="tablist" aria-label="Рубрики особистого кабінету">
+
+            <button type="button" class="account-nav-btn is-active" data-section="sec-contacts" role="tab" aria-selected="true">
+              <span class="acc-nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 38" width="28" height="30">
+                  <circle cx="18" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                  <path d="M4 34C4 25.5 10.2 21 18 21C25.8 21 32 25.5 32 34Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="acc-nav-label">Контактна інформація</span>
+            </button>
+
+            <button type="button" class="account-nav-btn" data-section="sec-addresses" role="tab" aria-selected="false">
+              <span class="acc-nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36" width="28" height="28">
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="2.4"/>
+                  <ellipse cx="18" cy="18" rx="6.5" ry="14" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                  <line x1="4" y1="18" x2="32" y2="18" stroke="currentColor" stroke-width="2.2"/>
+                </svg>
+              </span>
+              <span class="acc-nav-label">Адреси доставки</span>
+            </button>
+
+            <button type="button" class="account-nav-btn" data-section="sec-favorites" role="tab" aria-selected="false">
+              <span class="acc-nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 34" width="28" height="26">
+                  <path d="M18 30L6.5 19.2C3.2 16 3.2 10.5 6.8 7.3C10.1 4.4 15 4.8 18 8.4C21 4.8 25.9 4.4 29.2 7.3C32.8 10.5 32.8 16 29.5 19.2Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="acc-nav-label">Обрані</span>
+            </button>
+
+            <button type="button" class="account-nav-btn" data-section="sec-password" role="tab" aria-selected="false">
+              <span class="acc-nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 34 38" width="26" height="29">
+                  <rect x="6" y="16" width="22" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                  <path d="M11 16V11C11 7.1 13.8 4.5 17 4.5C20.2 4.5 23 7.1 23 11V16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="acc-nav-label">Зміна пароля</span>
+            </button>
+
+            <button type="button" class="account-nav-btn" data-section="sec-orders" role="tab" aria-selected="false">
+              <span class="acc-nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 34 38" width="26" height="29">
+                  <path d="M11.5 11.5C11.5 6.5 14 4 17 4C20 4 22.5 6.5 22.5 11.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                  <rect x="5" y="11.5" width="24" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                  <circle cx="17" cy="22.5" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                </svg>
+              </span>
+              <span class="acc-nav-label">Історія замовлень</span>
+            </button>
+
+          </nav>
+        </aside>
+
+        <!-- Права колонка: сірий прямокутник (#D9D9D9) з інформацією про клієнта -->
+        <div class="account-panel-box">
+
+          <!-- 1. КОНТАКТНА ІНФОРМАЦІЯ -->
+          <section id="sec-contacts" class="account-section is-active" role="tabpanel">
+            <h2 class="account-section-title">Контактна інформація</h2>
+            <p class="account-section-desc">Дані клієнта, які використовуються для оформлення замовлень та зв'язку.</p>
+
+            <div class="client-summary-box">
+              <p class="client-summary-line"><strong>Клієнт:</strong> Олена Коваленко</p>
+              <p class="client-summary-line"><strong>Телефон:</strong> +38(095)4628298</p>
+              <p class="client-summary-line"><strong>Email:</strong> olena.kovalenko@example.com</p>
+            </div>
+
+            <form class="account-form" action="#" method="post">
+              <div class="account-field-row clearfix">
+                <div class="account-field-half">
+                  <label for="acc-firstname" class="account-label">Ім'я</label>
+                  <input id="acc-firstname" name="firstname" type="text" class="account-input" value="Олена" required />
+                </div>
+                <div class="account-field-half">
+                  <label for="acc-lastname" class="account-label">Прізвище</label>
+                  <input id="acc-lastname" name="lastname" type="text" class="account-input" value="Коваленко" required />
+                </div>
+              </div>
+
+              <div class="account-field-row clearfix">
+                <div class="account-field-half">
+                  <label for="acc-phone" class="account-label">Телефон</label>
+                  <input id="acc-phone" name="phone" type="tel" class="account-input" value="+38(095)4628298" required />
+                </div>
+                <div class="account-field-half">
+                  <label for="acc-email" class="account-label">Email</label>
+                  <input id="acc-email" name="email" type="email" class="account-input" value="olena.kovalenko@example.com" required />
+                </div>
+              </div>
+
+              <div class="account-actions-row">
+                <button type="submit" class="account-btn account-btn-primary">Зберегти зміни</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 2. АДРЕСИ ДОСТАВКИ -->
+          <section id="sec-addresses" class="account-section" role="tabpanel">
+            <h2 class="account-section-title">Адреси доставки</h2>
+            <p class="account-section-desc">Збережені адреси клієнта та форма додавання нової адреси.</p>
+
+            <div class="address-card is-default">
+              <div class="address-card-head clearfix">
+                <span class="address-badge">За замовчуванням</span>
+                <strong class="address-title">Нова Пошта — Відділення №12</strong>
+              </div>
+              <p class="address-text">м. Київ, вул. Хрещатик, 22</p>
+              <p class="address-meta">Отримувач: Олена Коваленко, +38(095)4628298</p>
+            </div>
+
+            <div class="address-card">
+              <div class="address-card-head clearfix">
+                <strong class="address-title">Кур'єрська доставка додому</strong>
+              </div>
+              <p class="address-text">м. Дніпро, вул. Січових Стрільців, 14, кв. 8</p>
+              <p class="address-meta">Отримувач: Олена Коваленко, +38(095)4628298</p>
+            </div>
+
+            <h3 class="account-subsection-title">Додати нову адресу</h3>
+            <form class="account-form" action="#" method="post">
+              <div class="account-field-row clearfix">
+                <div class="account-field-half">
+                  <label for="addr-city" class="account-label">Місто</label>
+                  <input id="addr-city" name="city" type="text" class="account-input" placeholder="Наприклад, Київ" required />
+                </div>
+                <div class="account-field-half">
+                  <label for="addr-method" class="account-label">Спосіб доставки</label>
+                  <select id="addr-method" name="method" class="account-input account-select">
+                    <option value="np-branch">Нова Пошта — відділення</option>
+                    <option value="np-postomat">Нова Пошта — поштомат</option>
+                    <option value="courier">Кур'єром на адресу</option>
+                    <option value="ukrposhta">Укрпошта</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="account-field-group">
+                <label for="addr-details" class="account-label">Відділення або вулиця, будинок, квартира</label>
+                <input id="addr-details" name="details" type="text" class="account-input" placeholder="Відділення №5 або вул. Шевченка, 10, кв. 4" required />
+              </div>
+
+              <div class="account-field-group">
+                <label for="addr-note" class="account-label">Коментар до доставки</label>
+                <textarea id="addr-note" name="note" rows="2" class="account-input account-textarea" placeholder="Додаткові побажання"></textarea>
+              </div>
+
+              <div class="account-field-group">
+                <label class="account-checkbox-label">
+                  <input type="checkbox" name="is_default" value="1" />
+                  <span>Зробити адресою за замовчуванням</span>
+                </label>
+              </div>
+
+              <div class="account-actions-row">
+                <button type="submit" class="account-btn account-btn-primary">Додати адресу</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 3. ОБРАНІ -->
+          <section id="sec-favorites" class="account-section" role="tabpanel">
+            <h2 class="account-section-title">Обрані товари</h2>
+            <p class="account-section-desc">Збережені засоби SATINÉ у списку обраного клієнта.</p>
+
+            <div class="favorites-grid clearfix">
+              <div class="fav-card">
+                <a href="products/face.cream.html" class="fav-img-wrap">
+                  <img src="img/face cream.jpg" alt="Face Cream SATINÉ" class="fav-img" />
+                </a>
+                <h3 class="fav-title"><a href="products/face.cream.html">Face Cream</a></h3>
+                <p class="fav-price">650 UAH</p>
+                <div class="fav-actions">
+                  <button type="button" class="account-btn account-btn-sm account-btn-primary fav-cart-btn">В кошик</button>
+                  <button type="button" class="account-btn account-btn-sm account-btn-outline fav-remove-btn">Видалити</button>
+                </div>
+              </div>
+
+              <div class="fav-card">
+                <a href="products/face.serum.html" class="fav-img-wrap">
+                  <img src="img/serum.jpg" alt="Face Serum SATINÉ" class="fav-img" />
+                </a>
+                <h3 class="fav-title"><a href="products/face.serum.html">Face Serum</a></h3>
+                <p class="fav-price">750 UAH</p>
+                <div class="fav-actions">
+                  <button type="button" class="account-btn account-btn-sm account-btn-primary fav-cart-btn">В кошик</button>
+                  <button type="button" class="account-btn account-btn-sm account-btn-outline fav-remove-btn">Видалити</button>
+                </div>
+              </div>
+
+              <div class="fav-card">
+                <a href="products/face.mask.html" class="fav-img-wrap">
+                  <img src="img/face mask.jpg" alt="Face Mask SATINÉ" class="fav-img" />
+                </a>
+                <h3 class="fav-title"><a href="products/face.mask.html">Face Mask</a></h3>
+                <p class="fav-price">250 UAH</p>
+                <div class="fav-actions">
+                  <button type="button" class="account-btn account-btn-sm account-btn-primary fav-cart-btn">В кошик</button>
+                  <button type="button" class="account-btn account-btn-sm account-btn-outline fav-remove-btn">Видалити</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. ЗМІНА ПАРОЛЯ -->
+          <section id="sec-password" class="account-section" role="tabpanel">
+            <h2 class="account-section-title">Зміна пароля</h2>
+            <p class="account-section-desc">Оновіть пароль для входу в особистий кабінет SATINÉ.</p>
+
+            <form class="account-form account-form-narrow" action="#" method="post">
+                <div class="account-field-group">
+          
+  <label for="pwd-current" class="account-label">Поточний пароль</label>
+  <div class="acc-password-box">
+    <input
+      id="pwd-current"
+      name="current_password"
+      type="password"
+      class="acc-password-input"
+      placeholder="Поточний пароль"
+      required
+    />
+    <button
+      type="button"
+      class="acc-eye-btn"
+      data-target="pwd-current"
+      aria-label="Показати або приховати пароль"
+      aria-pressed="false"
+    >
+      <svg class="acc-eye-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M1.5 12C3.8 7.5 7.6 5 12 5C16.4 5 20.2 7.5 22.5 12C20.2 16.5 16.4 19 12 19C7.6 19 3.8 16.5 1.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<div class="account-field-group">
+  <label for="pwd-new" class="account-label">Новий пароль</label>
+  <div class="acc-password-box">
+    <input
+      id="pwd-new"
+      name="new_password"
+      type="password"
+      class="acc-password-input"
+      placeholder="Новий пароль"
+      required
+    />
+    <button
+      type="button"
+      class="acc-eye-btn"
+      data-target="pwd-new"
+      aria-label="Показати або приховати пароль"
+      aria-pressed="false"
+    >
+      <svg class="acc-eye-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M1.5 12C3.8 7.5 7.6 5 12 5C16.4 5 20.2 7.5 22.5 12C20.2 16.5 16.4 19 12 19C7.6 19 3.8 16.5 1.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<div class="account-field-group">
+  <label for="pwd-confirm" class="account-label">Підтвердження нового пароля</label>
+  <div class="acc-password-box">
+    <input
+      id="pwd-confirm"
+      name="confirm_password"
+      type="password"
+      class="acc-password-input"
+      placeholder="Підтвердження нового пароля"
+      required
+    />
+    <button
+      type="button"
+      class="acc-eye-btn"
+      data-target="pwd-confirm"
+      aria-label="Показати або приховати пароль"
+      aria-pressed="false"
+    >
+      <svg class="acc-eye-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M1.5 12C3.8 7.5 7.6 5 12 5C16.4 5 20.2 7.5 22.5 12C20.2 16.5 16.4 19 12 19C7.6 19 3.8 16.5 1.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      </svg>
+    </button>
+  </div>
+</div>
+          </section>
+
+          <!-- 5. ІСТОРІЯ ЗАМОВЛЕНЬ -->
+          <section id="sec-orders" class="account-section" role="tabpanel">
+            <h2 class="account-section-title">Історія замовлень</h2>
+            <p class="account-section-desc">Перелік попередніх замовлень клієнта у магазині SATINÉ.</p>
+
+            <div class="orders-table-wrap">
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th scope="col">№ замовлення</th>
+                    <th scope="col">Дата</th>
+                    <th scope="col">Склад</th>
+                    <th scope="col">Сума</th>
+                    <th scope="col">Статус</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#ST-1048</td>
+                    <td>14.11.2026</td>
+                    <td>Face Cream, Face Serum</td>
+                    <td>1400 UAH</td>
+                    <td><span class="order-status order-status-done">Доставлено</span></td>
+                  </tr>
+                  <tr>
+                    <td>#ST-1032</td>
+                    <td>28.10.2026</td>
+                    <td>Face Mask, Face Cream (міні)</td>
+                    <td>280 UAH</td>
+                    <td><span class="order-status order-status-done">Доставлено</span></td>
+                  </tr>
+                  <tr>
+                    <td>#ST-1019</td>
+                    <td>05.10.2026</td>
+                    <td>Essence lotion</td>
+                    <td>1100 UAH</td>
+                    <td><span class="order-status order-status-done">Доставлено</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- Кнопка "На головну" внизу по центру -->
+      <div class="account-home-wrap">
+        <a href="index.html" class="account-home-btn">На головну</a>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>
