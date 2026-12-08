@@ -1,0 +1,788 @@
+/* Базові налаштування та кольори з макета SATINÉ */
+:root {
+  --bg-main: #F3EFE6;
+  --bg-accent: #E3D8C7;
+  --text-dark: #302F28;
+  --text-muted: #70706B;
+  --olive: #606348;
+  --white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Alegreya SC', serif;
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  line-height: 1.4;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Очищення потоку після плаваючих елементів */
+.clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Основний контейнер (box model: ширина, центрування, внутрішні відступи) */
+.container {
+  max-width: 1330px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ================= ШАПКА ТА НАВІГАЦІЯ ================= */
+.icon-btn.icon-only {
+  position: relative;
+}
+
+.cart-count-badge {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background-color: var(--olive);
+  color: var(--bg-main);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.cart-count-badge.is-empty {
+  display: none;
+}
+
+.add-to-cart-btn.is-added {
+  opacity: 0.85;
+}
+
+.site-header {
+  background-color: var(--bg-accent);
+  border-bottom: 1px solid rgba(48, 47, 40, 0.15);
+  padding: 16px 0;
+}
+
+.header-box {
+  text-align: justify;
+  font-size: 0;
+}
+
+.header-box::after {
+  content: "";
+  display: inline-block;
+  width: 100%;
+}
+
+.brand-logo {
+  display: inline-block;
+  vertical-align: middle;
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  line-height: 1.15;
+  color: var(--text-dark);
+}
+
+.site-nav {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 20px;
+}
+
+/* Комбінатор нащадка */
+.site-nav a {
+  display: inline-block;
+  margin: 0 18px;
+  padding: 6px 4px;
+  color: var(--text-dark);
+  transition: color 0.2s ease;
+}
+
+/* Псевдокласи :hover та :focus-visible */
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--olive);
+  text-decoration: underline;
+  outline: none;
+}
+
+.header-actions {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 16px;
+}
+
+.icon-btn.icon-only {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 12px;
+  padding: 6px;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--text-dark);
+  line-height: 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.icon-btn.icon-only:hover,
+.icon-btn.icon-only:focus-visible {
+  background-color: transparent;
+  color: var(--olive);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.ui-icon {
+  display: block;
+}
+
+.site-header {
+  position: relative;
+  z-index: 100;
+  background-color: var(--bg-accent);
+  border-bottom: 1px solid rgba(48, 47, 40, 0.15);
+  padding: 16px 0;
+}
+
+/* ================= ВИПАДАЮЧА ПАНЕЛЬ КАТАЛОГУ ================= */
+.catalog-dropdown {
+  display: inline-block;
+  margin: 0 18px;
+}
+
+.nav-catalog-trigger {
+  display: inline-block;
+  padding: 6px 4px;
+  font-size: 20px;
+  color: var(--text-dark);
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.2s ease;
+}
+
+.nav-catalog-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.nav-catalog-trigger:hover,
+.nav-catalog-trigger:focus-visible,
+.catalog-dropdown[open] .nav-catalog-trigger {
+  color: var(--olive);
+  text-decoration: underline;
+  outline: none;
+}
+
+/* Сама панель на всю ширину під шапкою поверх контенту */
+.catalog-mega-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: var(--bg-main);
+  border-top: 1px solid rgba(48, 47, 40, 0.15);
+  border-bottom: 1px solid rgba(48, 47, 40, 0.2);
+  box-shadow: 0 12px 28px rgba(48, 47, 40, 0.12);
+  padding: 32px 0 36px;
+  text-align: left;
+  z-index: 99;
+}
+
+.mega-col {
+  float: left;
+  width: 26%;
+  padding-right: 24px;
+}
+
+.mega-col-all {
+  width: 22%;
+  padding-right: 0;
+  padding-top: 4px;
+}
+
+.mega-heading {
+  display: inline-block;
+  font-family: 'Alegreya SC', serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+  transition: color 0.2s ease;
+}
+
+.mega-heading:hover,
+.mega-heading:focus-visible {
+  color: var(--olive);
+  text-decoration: underline;
+  outline: none;
+}
+
+.mega-list {
+  list-style-type: disc;
+  padding-left: 18px;
+}
+
+.mega-list li {
+  margin-bottom: 6px;
+  font-family: 'Alegreya SC', serif;
+  font-size: 16px;
+  color: var(--text-dark);
+}
+
+.mega-list li a {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  color: var(--text-dark);
+}
+
+.mega-list li a:hover,
+.mega-list li a:focus-visible {
+  color: var(--olive);
+  text-decoration: underline;
+}
+
+.mega-all-btn {
+  display: inline-block;
+  margin: 0;
+  padding: 10px 20px;
+  font-size: 18px;
+  border: 1px solid var(--text-dark);
+  border-radius: 24px;
+  color: var(--text-dark);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mega-all-btn:hover,
+.mega-all-btn:focus-visible {
+  background-color: var(--bg-main);
+  color: var(--bg-main);
+}
+
+/* Адаптивність для мобільних екранів */
+@media (max-width: 960px) {
+  .catalog-dropdown {
+    display: block;
+    margin: 6px 0;
+  }
+
+  .catalog-mega-panel {
+    position: static;
+    margin-top: 10px;
+    padding: 20px 16px;
+  }
+
+  .mega-col,
+  .mega-col-all {
+    float: none;
+    width: 100%;
+    padding-right: 0;
+    margin-bottom: 18px;
+  }
+}
+/* ================= HERO-БЛОК ================= */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 76px);
+  background-image: url('../img/hero.jpg');
+  background-size: cover;
+  background-position: center;
+  background-color: #4a483f;
+}
+
+.hero-overlay {
+  min-height: calc(100vh - 76px);
+  background-color: rgba(48, 47, 40, 0.5);
+  padding: 60px 0;
+}
+
+.hero-content {
+  text-align: center;
+  padding-top: 14vh;
+}
+
+.hero-side {
+  display: inline-block;
+  width: 45%;
+  font-size: 36px;
+  color: var(--white);
+}
+
+.hero-left {
+  text-align: left;
+}
+
+.hero-right {
+  text-align: right;
+}
+
+.hero-title {
+  font-size: 84px;
+  font-weight: 400;
+  color: var(--bg-main);
+  margin: 22px 0 36px;
+}
+
+.hero-cta-wrap {
+  margin-top: 12px;
+}
+
+.hero-btn {
+  display: inline-block;
+  margin: 0 10px;
+  padding: 12px 28px;
+  font-size: 20px;
+  background-color: var(--bg-accent);
+  color: var(--text-dark);
+  border: 1px solid var(--bg-accent);
+  border-radius: 30px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-btn:hover,
+.hero-btn:focus-visible {
+  background-color: var(--olive);
+  border-color: var(--olive);
+  color: var(--white);
+  outline: none;
+}
+
+.hero-btn-secondary {
+  background-color: transparent;
+  color: var(--white);
+  border-color: var(--white);
+}
+
+.hero-btn-secondary:hover,
+.hero-btn-secondary:focus-visible {
+  background-color: var(--white);
+  border-color: var(--white);
+  color: var(--text-dark);
+}
+
+/* ================= СЕКЦІЯ "ПРО НАС" ================= */
+.section-about {
+  padding-top: 72px;
+}
+
+.section-title {
+  font-size: 48px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-dark);
+  margin-bottom: 24px;
+}
+
+/* Псевдоелемент ::after */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 2px;
+  background-color: var(--olive);
+  margin: 12px auto 0;
+}
+
+.about-lead {
+  max-width: 834px;
+  margin: 0 auto 48px;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ================= ІНТЕРАКТИВНА ПОЛИЦЯ ПРОДУКТІВ ================= */
+.section-shelf {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-main);
+}
+
+.shelf-title {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  width: 100%;
+  z-index: 2;
+  text-align: center;
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--bg-main);
+  text-shadow: 0 2px 10px rgba(48, 47, 40, 0.45);
+  pointer-events: none;
+}
+
+.shelf-figure {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.shelf-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+area {
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .section-shelf {
+    height: auto;
+  }
+
+  .shelf-title {
+    position: static;
+    padding: 24px 16px 12px;
+    font-size: 38px;
+    color: var(--text-dark);
+    text-shadow: none;
+  }
+
+  .shelf-img {
+    height: auto;
+  }
+}
+/* ================= СЕКЦІЯ "ПРО НАС" ================= */
+.section-about {
+  padding-top: 72px;
+  background-color: var(--bg-main);
+}
+
+.section-title {
+  font-size: 48px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-dark);
+  margin-bottom: 24px;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 2px;
+  background-color: var(--olive);
+  margin: 12px auto 0;
+}
+
+.about-lead {
+  max-width: 834px;
+  margin: 0 auto 56px;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Смуги "Історія бренду" та "Наш підхід до якості" */
+.feature-band {
+  background-color: var(--bg-accent);
+  padding: 56px 0;
+  margin-bottom: 0;
+}
+
+.feature-band-last {
+  margin-bottom: 0;
+}
+
+.feature-img {
+  width: 46%;
+  height: 540px;
+  object-fit: cover;
+}
+
+.float-left {
+  float: left;
+  margin-right: 4%;
+}
+
+.story-content {
+  width: 50%;
+  float: left;
+  padding-top: 12px;
+}
+
+.story-content > h3 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 28px;
+}
+
+.story-content > p {
+  font-size: 28px;
+  font-style: italic;
+  line-height: 1.36;
+  color: #000000;
+  margin-bottom: 24px;
+}
+
+.story-content > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Центральний блок "Наша філософія" з фоновим фото та затемненням із Figma */
+.philosophy-band {
+  background-image: url('../img/philosophy.jpg');
+  background-size: cover;
+  background-position: center;
+  background-color: #3f3028;
+}
+
+.philosophy-overlay {
+  /* Загальне затемнення rgba(67, 39, 39, 0.21) + м'яке затемнення лівої частини під текст */
+  background: linear-gradient(
+    90deg,
+    rgba(39, 21, 11, 0.58) 0%,
+    rgba(39, 21, 11, 0.35) 52%,
+    rgba(67, 39, 39, 0.21) 100%
+  );
+  padding: 64px 0;
+}
+
+.philosophy-content {
+  float: left;
+  width: 48%;
+  max-width: 585px;
+}
+
+.philosophy-content > h3 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--bg-accent);
+  margin-bottom: 28px;
+}
+
+.philosophy-content > p {
+  font-size: 28px;
+  font-style: italic;
+  line-height: 1.36;
+  color: var(--bg-accent);
+  margin-bottom: 24px;
+}
+
+.philosophy-content > p:last-child {
+  margin-bottom: 0;
+}
+
+/* ================= СЕКЦІЯ FAQ ================= */
+/* Селектор ідентифікатора #faq */
+#faq.section-faq {
+  padding: 80px 0 96px;
+  background-color: var(--bg-main);
+}
+
+.faq-list {
+  margin-top: 36px;
+}
+
+.faq-item {
+  background-color: var(--bg-main);
+  border: 1px solid var(--text-dark);
+  border-radius: 45px;
+  padding: 22px 44px;
+  margin-bottom: 22px;
+}
+
+.faq-item summary {
+  font-size: 28px;
+  font-weight: 500;
+  color: #000000;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  float: right;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--text-dark);
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(48, 47, 40, 0.2);
+  font-size: 22px;
+  color: var(--text-dark);
+}
+
+.faq-item p a {
+  text-decoration: underline;
+  color: var(--olive);
+}
+
+/* ================= ФУТЕР ================= */
+.copy-contact-link {
+  cursor: pointer;
+}
+
+.copy-contact-status {
+  font-size: 0.9em;
+  opacity: 0.85;
+}
+.site-footer {
+  background-color: var(--bg-accent);
+  padding: 48px 0;
+  border-top: 1px solid rgba(48, 47, 40, 0.15);
+}
+
+.footer-col {
+  float: left;
+  width: 31%;
+  margin-right: 3%;
+}
+
+.footer-col:last-child {
+  margin-right: 0;
+}
+
+.footer-col h4 {
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  color: #000000;
+}
+
+.footer-list {
+  list-style: none;
+}
+
+.footer-list li {
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+
+.footer-list li a:hover,
+.footer-list li a:focus-visible {
+  color: var(--olive);
+  text-decoration: underline;
+  outline: none;
+}
+
+/* Селектори з атрибутом */
+a[href^="mailto:"],
+a[href^="tel:"] {
+  border-bottom: 1px dashed var(--olive);
+}
+
+a[href^="mailto:"]:hover,
+a[href^="tel:"]:hover {
+  color: var(--olive);
+}
+
+/* ================= АДАПТИВНІСТЬ ================= */
+@media (max-width: 960px) {
+  .header-box {
+    text-align: center;
+  }
+
+  .header-box::after {
+    display: none;
+  }
+
+  .brand-logo,
+  .site-nav,
+  .header-actions {
+    display: block;
+    margin: 10px 0;
+  }
+
+  .site-nav a {
+    margin: 6px 10px;
+  }
+
+  .hero,
+  .hero-overlay {
+    min-height: auto;
+  }
+
+  .hero-overlay {
+    padding: 80px 0 90px;
+  }
+
+  .hero-content {
+    padding-top: 0;
+  }
+
+  .hero-title {
+    font-size: 52px;
+  }
+
+  .hero-side {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: 26px;
+  }
+
+  .feature-img,
+  .story-content,
+  .footer-col {
+    float: none;
+    width: 100%;
+    margin: 0 0 24px 0;
+  }
+
+  .feature-img {
+    height: 300px;
+  }
+
+  .faq-item {
+    border-radius: 24px;
+    padding: 18px 24px;
+  }
+
+  .faq-item summary {
+    font-size: 22px;
+  }
+  
+  .feature-img,
+  .story-content,
+  .philosophy-content,
+  .footer-col {
+    float: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 24px 0;
+  }
+}

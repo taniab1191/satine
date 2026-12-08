@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SATINÉ — Головна</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+ <!-- Шапка сайту з випадаючим меню каталогу -->
+  <header class="site-header" id="top" role="banner">
+    <div class="container header-box">
+      <a href="index.html" class="brand-logo" aria-label="SATINÉ — головна сторінка">SATINÉ</a>
+
+      <nav class="site-nav" aria-label="Основна навігація">
+        <details class="catalog-dropdown">
+          <summary class="nav-catalog-trigger">Каталог</summary>
+
+          <div class="catalog-mega-panel">
+            <div class="container clearfix">
+              <div class="mega-col">
+                <a href="catalog/face/face.html" class="mega-heading">Для обличчя</a>
+                <ul class="mega-list">
+                  <li><a href="catalog/face/face-cleansing.html">Очищення</a></li>
+                  <li><a href="catalog/face/face-hydration.html">Зволоження</a></li>
+                  <li><a href="catalog/face/face-lip.html">Бальзами для губ</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-col">
+                <a href="catalog/body/body.html" class="mega-heading">Для тіла</a>
+                <ul class="mega-list">
+                  <li><a href="catalog/body/body-wash.html">Гелі для душу та мило</a></li>
+                  <li><a href="catalog/body/body-scrubs.html">Скраби та пілінги</a></li>
+                  <li><a href="catalog/body/body-cream.html">Креми, батери, лосьйони</a></li>
+                  <li><a href="catalog/body/body-tan.html">Крем-загар</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-col">
+                <a href="catalog/hair/hair.html" class="mega-heading">Для волосся</a>
+                <ul class="mega-list">
+                  <li><a href="catalog/hair/hair-shampoo.html">Шампуні</a></li>
+                  <li><a href="catalog/hair/hair-mask.html">Маски та бальзами</a></li>
+                  <li><a href="catalog/hair/hair-oils.html">Олії та термозахист</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-col mega-col-all">
+                <a href="catalog/products.html" class="mega-all-btn">Усі продукти →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <a href="index.html#about">Про нас</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#contacts">Контакти</a>
+      </nav>
+
+      <div class="header-actions" aria-label="Дії користувача">
+        <!-- Іконка кошика -->
+        <a href="cart.html" class="icon-btn icon-only" aria-label="Перейти до кошика" title="Кошик">
+          <svg class="ui-icon" viewBox="0 0 36 32" width="28" height="25" aria-hidden="true">
+            <path d="M11.5 11.5C11.5 5.2 14.5 2 18 2C21.5 2 24.5 5.2 24.5 11.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <polygon points="3,11.5 33,11.5 28.5,29.5 7.5,29.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <line x1="12.5" y1="17.5" x2="12.5" y2="23.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="18" y1="17.5" x2="18" y2="23.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="23.5" y1="17.5" x2="23.5" y2="23.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+        <!-- Іконка акаунта -->
+        <a href="auth.html" class="icon-btn icon-only" aria-label="Вхід, реєстрація та акаунт" title="Акаунт / Вхід / Реєстрація">
+          <svg class="ui-icon" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+            <circle cx="16" cy="9.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M4 28.5C4 21.8 9.2 18 16 18C22.8 18 28 21.8 28 28.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" role="main">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-overlay">
+        <div class="container hero-content">
+          <p class="hero-side hero-left">your performance</p>
+          <h1 id="hero-title" class="hero-title">your SATINÉ</h1>
+          <p class="hero-side hero-right">your skin</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ніша (<map> / <area>) -->
+    <section class="section-shelf" aria-labelledby="shelf-heading">
+      <h2 id="shelf-heading" class="shelf-title">Дізнайся більше</h2>
+
+      <figure class="shelf-figure">
+        <img
+          src="img/niche.jpg"
+          alt="Полиця доглядової косметики SATINÉ: оберіть продукт"
+          usemap="#satine-shelf-map"
+          width="1024"
+          height="559"
+          class="shelf-img"
+          id="shelf-img"
+        />
+
+        <map name="satine-shelf-map" id="satine-shelf-map">
+          <!-- Верхня полиця -->
+          <area shape="rect" coords="390,55,445,165" href="products/lip.balm.html" alt="Lip Balm" title="Lip Balm" />
+          <area shape="rect" coords="545,10,630,165" href="products/face.serum.html" alt="Face Serum" title="Face Serum" />
+
+          <!-- Середня полиця -->
+          <area shape="rect" coords="255,215,375,350" href="products/body.butter.html" alt="Body Butter" title="Body Butter" />
+          <area shape="rect" coords="460,195,555,350" href="products/tan.html" alt="Tanning Cream" title="Tanning Cream" />
+          <area shape="rect" coords="635,215,755,350" href="products/body.scrub.html" alt="Body Scrub" title="Body Scrub" />
+
+          <!-- Нижня полиця -->
+          <area shape="rect" coords="250,360,355,540" href="products/cleansing.gel.html" alt="Gel Cleanser" title="Gel Cleanser" />
+          <area shape="rect" coords="440,425,575,540" href="products/hair.mask.html" alt="Hair Mask" title="Hair Mask" />
+          <area shape="rect" coords="655,360,765,540" href="products/shampoo.html" alt="Nourishing Shampoo" title="Nourishing Shampoo" />
+        </map>
+      </figure>
+    </section>
+
+   <!--"Про нас" -->
+    <section id="about" class="section-about" aria-labelledby="about-heading">
+      <div class="container">
+        <h2 id="about-heading" class="section-title">Про нас</h2>
+        <p class="about-lead">
+          Український бренд доглядової косметики, створений для тих, хто цінує турботу про себе, активний спосіб життя та якість у кожній деталі.
+        </p>
+      </div>
+
+      <!-- 1. Історія бренду -->
+      <article class="feature-band clearfix" aria-labelledby="history-heading">
+        <div class="container">
+          <img
+            src="img/story.jpg"
+            alt="Історія бренду SATINÉ"
+            class="feature-img float-left"
+          />
+          <div class="story-content">
+            <h3 id="history-heading">Історія бренду</h3>
+            <p>
+              SATINÉ народився з простої, але важливої потреби — створити засіб, який допоможе легко та ефективно змивати професійний грим.
+            </p>
+            <p>
+              Ідея виникла завдяки мамам юних бальників, які добре знали, наскільки складним може бути щоденний догляд після виступів і тренувань.
+            </p>
+            <p>
+              За створенням першого продукту стояли місяці пошуків та вдосконалення формули. Так з'явився бренд, у якому практичність поєднується з турботою.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Наша філософія -->
+      <article id="philosophy" class="philosophy-band" aria-labelledby="philosophy-heading">
+        <div class="philosophy-overlay">
+          <div class="container clearfix">
+            <div class="philosophy-content">
+              <h3 id="philosophy-heading">Наша філософія</h3>
+              <p>
+                Ми віримо, що догляд за собою має бути не обов'язком, а приємною частиною повсякденного життя.
+              </p>
+              <p>
+                Ми прагнемо створювати продукти, які відповідають реальним потребам людей і роблять щоденні ритуали простішими. Адже справжня турбота починається з дрібниць.
+              </p>
+              <p>
+                Саме тому в SATINÉ особливу увагу приділяють якості, ефективності та комфорту використання кожного засобу.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Наш підхід до якості -->
+      <article id="quality" class="feature-band feature-band-last clearfix" aria-labelledby="quality-heading">
+        <div class="container">
+          <img
+            src="img/quality.jpg"
+            alt="Наш підхід до якості SATINÉ"
+            class="feature-img float-left"
+          />
+          <div class="story-content">
+            <h3 id="quality-heading">Наш підхід до якості</h3>
+            <p>
+              Кожен продукт SATINÉ — це результат уважної роботи над формулою та розуміння того, яким має бути справді ефективний догляд.
+            </p>
+            <p>
+              Ми не прагнемо створювати засоби заради кількості, а зосереджуємося на їхній функціональності та результаті.
+            </p>
+            <p>
+              Для нас важливо, щоб продукт не просто виконував свою задачу, а й залишав приємне відчуття після використання.
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <h2 id="faq-heading" class="section-title">FAQ</h2>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Для чого призначена косметика SATINÉ?</summary>
+            <p>Засоби SATINÉ створені для делікатного та ефективного очищення шкіри після сценічного гриму, тренувань і активного дня.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Чи підходить засіб для чутливої та дитячої шкіри?</summary>
+            <p>Так, формула розроблялася з урахуванням регулярного використання юними спортсменами та танцівниками без пересушування шкіри.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Як правильно використовувати засіб для зняття гриму?</summary>
+            <p>Нанесіть невелику кількість засобу на суху шкіру, м'яко помасажуйте до розчинення макіяжу та змийте теплою водою.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Чи тестується продукція на тваринах?</summary>
+            <p>Ні, бренд SATINÉ дотримується етичних стандартів виробництва та не тестує засоби на тваринах.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Як швидко здійснюється доставка по Україні?</summary>
+            <p>Відправлення замовлень відбувається протягом 1–2 робочих днів Новою Поштою або Укрпоштою.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Де можна переглянути повний склад продукції?</summary>
+            <p>Детальний склад, об'єм та рекомендації щодо застосування вказані на сторінках кожного товару (наприклад, <a href="catalog/products.html">Продукт №1</a>).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Колонтитул -->
+  <footer id="contacts" class="site-footer" role="contentinfo">
+    <div class="container footer-box clearfix">
+      <div class="footer-col footer-brand">
+        <span class="brand-logo">SATINÉ</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>Навігація</h4>
+        <ul class="footer-list">
+          <li><a href="#top">Головна</a></li>
+          <li><a href="catalog/products.html">Каталог</a></li>
+          <li><a href="#about">Про нас</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="cart.html">Кошик</a></li>
+          <li><a href="account.html">Акаунт</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Контакти</h4>
+        <ul class="footer-list">
+          <li><a href="https://www.instagram.com/satine_ua?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram: @satine_ua</a></li>
+          <li>
+            <a
+              href="mailto:satine.ua@gmail.com"
+              class="copy-contact-link"
+              data-copy="satine.ua@gmail.com"
+              title="Натисніть, щоб скопіювати email"
+            >
+              Email: satine.ua@gmail.com
+            </a>
+            <span class="copy-contact-status" aria-live="polite"></span>
+          </li>
+          <li>
+            <a
+              href="tel:+380954628298"
+              class="copy-contact-link"
+              data-copy="+380954628298"
+              title="Натисніть, щоб скопіювати номер телефону"
+            >
+              +38(095)4628298
+            </a>
+            <span class="copy-contact-status" aria-live="polite"></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
