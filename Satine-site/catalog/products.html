@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SATINÉ — Шаблон каталогу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:ital,wght@0,400;0,500;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/catalog.css" />
+</head>
+<body class="catalog-body">
+
+  <!-- Шапка сайту -->
+  <header class="site-header" id="top" role="banner">
+    <div class="container header-box">
+      <a href="../index.html" class="brand-logo" aria-label="SATINÉ — головна сторінка">SATINÉ</a>
+
+      <nav class="site-nav" aria-label="Основна навігація">
+        <details class="catalog-dropdown">
+          <summary class="nav-catalog-trigger">Каталог</summary>
+
+          <div class="catalog-mega-panel">
+            <div class="container clearfix">
+              <div class="mega-col">
+                <a href="../catalog/face/face.html" class="mega-heading">Для обличчя</a>
+                <ul class="mega-list">
+                  <li><a href="../catalog/face/face-cleansing.html">Очищення</a></li>
+                  <li><a href="../catalog/face/face-hydration.html">Зволоження</a></li>
+                  <li><a href="../catalog/face/face-lip.html">Бальзами для губ</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-col">
+                <a href="../catalog/body/body.html" class="mega-heading">Для тіла</a>
+                <ul class="mega-list">
+                  <li><a href="../catalog/body/body-wash.html">Гелі для душу та мило</a></li>
+                  <li><a href="../catalog/body/body-scrubs.html">Скраби та пілінги</a></li>
+                  <li><a href="../catalog/body/body-cream.html">Креми, батери, лосьйони</a></li>
+                  <li><a href="../catalog/body/body-tan.html">Крем-загар</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-col">
+                <a href="../catalog/hair/hair.html" class="mega-heading">Для волосся</a>
+                <ul class="mega-list">
+                  <li><a href="../catalog/hair/hair-shampoo.html">Шампуні</a></li>
+                  <li><a href="../catalog/hair/hair-mask.html">Маски та бальзами</a></li>
+                  <li><a href="../catalog/hair/hair-oils.html">Олії та термозахист</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-col mega-col-all">
+                <a href="../catalog/products.html" class="mega-all-btn">Усі продукти →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <a href="../index.html#about">Про нас</a>
+        <a href="../index.html#faq">FAQ</a>
+        <a href="../index.html#contacts">Контакти</a>
+      </nav>
+
+      <div class="header-actions" aria-label="Дії користувача">
+        <!-- Іконка кошика -->
+        <a href="../cart.html" class="icon-btn icon-only" aria-label="Перейти до кошика" title="Кошик">
+          <svg class="ui-icon" viewBox="0 0 36 32" width="28" height="25" aria-hidden="true">
+            <path d="M11.5 11.5C11.5 5.2 14.5 2 18 2C21.5 2 24.5 5.2 24.5 11.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <polygon points="3,11.5 33,11.5 28.5,29.5 7.5,29.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <line x1="12.5" y1="17.5" x2="12.5" y2="23.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="18" y1="17.5" x2="18" y2="23.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="23.5" y1="17.5" x2="23.5" y2="23.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+        <!-- Єдина кнопка акаунту / входу та реєстрації -->
+        <a href="../auth.html" class="icon-btn icon-only" aria-label="Вхід, реєстрація та акаунт" title="Акаунт / Вхід / Реєстрація">
+          <svg class="ui-icon" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+            <circle cx="16" cy="9.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M4 28.5C4 21.8 9.2 18 16 18C22.8 18 28 21.8 28 28.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="catalog-main" role="main">
+    <div class="container catalog-container">
+
+      <!-- Хлібні крихти: оновлюй під кожну рубрику -->
+      <nav class="breadcrumbs" aria-label="Навігація по каталогу">
+        <a href="../catalog/products.html" class="crumb-link">Продукти</a>
+        <span class="crumb-sep" aria-hidden="true">&gt;&gt;</span>
+      </nav>
+
+      
+
+        <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+      <section class="catalog-grid" aria-label="Список продуктів">
+
+        <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+        <article class="product-card">
+          <a href="../products/body.cream.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/body cream.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/body.cream.html">Body Cream</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">950 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+
+         <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+        <article class="product-card">
+          <a href="../products/hand.cream.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/hand cream.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/hand.cream.html">Hand Cream</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">350 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <a href="../products/body.butter.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/body butter.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/body.butter.html">Body Butter</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">600 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+        
+        <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+        <article class="product-card">
+          <a href="../products/body.scrub.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/body scrub.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/body.scrub.html">Body Scrub</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">600 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+         <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+        <article class="product-card">
+          <a href="../products/tan.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/tanning cream.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/tan.html">Tanning Cream</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">800 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+
+        <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+        <article class="product-card">
+          <a href="../products/intesive.gel.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/Intensive gel cleanser.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/intesive.gel.html">Intensive Gel Cleanser</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">950 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+
+         <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+        <article class="product-card">
+          <a href="../products/soap.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/soap.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/soap.html">SATINÉ Soap</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">600 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <a href="../products/intensive.gel.tester.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/try gel.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/intensive.gel.tester.html">Gel Cleanser tester</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">30 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+         <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+        <article class="product-card">
+          <a href="../products/cleansing.gel.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/cleansing gel face.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/cleansing.gel.html">Cleansing GEL</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">600 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+
+         <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+        <article class="product-card">
+          <a href="../products/toner.pad.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/toner pad.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/toner.pad.html">Daily toner pad</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">850 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <a href="../products/micellar.water.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/micellar water.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/micellar.water.html">Micellar water</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">600 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+         <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+        <article class="product-card">
+          <a href="../products/essense.lotion.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/face lotion.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/essense.lotion.html">Essence lotion</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">1100 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+
+         <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+        <article class="product-card">
+          <a href="../products/face.cream.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/face cream.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/face.cream.html">Face Cream</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">650 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <a href="../products/face.serum.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/serum.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/face.serum.html">Face Serum</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">750 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+        <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+        <article class="product-card">
+          <a href="../products/face.mask.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/face mask.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/face.mask.html">Face mask</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">250 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+        <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+        <article class="product-card">
+          <a href="../products/face.cream.tester.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/try cream.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/face.cream.tester.html">Face cream tester</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">30 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+         <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+        <article class="product-card">
+          <a href="../products/lip.balm.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/lip balm 1.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/lip.balm.html">Lip Balm</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">1100 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+
+         <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+        <article class="product-card">
+          <a href="../products/sleep.mask.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/lip mask.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/sleep.mask.html">Sleeping Mask</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">525 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <a href="../products/lip.polish.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/lip scrub.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/lip.polish.html">Lip Polish</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">600 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+        <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+        <article class="product-card">
+          <a href="../products/hair.mask.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/hair mask.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/hair.mask.html">Hair Mask</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">1000 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+         <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+        <article class="product-card">
+          <a href="../products/conditioner.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/conditioner.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/conditioner.html">Conditioner</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">780 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+         <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+        <article class="product-card">
+          <a href="../products/hair.oil.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/oil.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/hair.oil.html">Hair Oil</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">850 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+         <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+        <article class="product-card">
+          <a href="../products/heat.protection.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/heat protection.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/heat.protection.html">Heat Protection</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">1100 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+        <!-- Приклад картки товару (копіюй/редагуй для потрібних позицій) -->
+        <article class="product-card">
+          <a href="../products/shampoo.html" class="product-img-box">
+          <!-- ПОСИЛАННЯ НА ФОТО -->
+            <img
+              src="../img/shampoo.jpg"
+              alt="Назва продукту SATINÉ"
+              class="product-img"
+            />
+          </a>
+          <div class="product-info">
+            <h2 class="product-title">
+              <!-- НАЗВА ПРОДУКТУ-->
+              <a href="../products/shampoo.html">Shampoo</a>
+            </h2>
+            <div class="product-rating" aria-label="Ще немає відгуків">
+              <span class="stars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rating-count">(0)</span>
+            </div>
+            <p class="product-price">850 UAH</p>
+            <a href="../cart.html" class="add-to-cart-btn">В кошик</a>
+          </div>
+        </article>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Колонтитул -->
+  <footer id="contacts" class="site-footer" role="contentinfo">
+    <div class="container footer-box clearfix">
+      <div class="footer-col footer-brand">
+        <span class="brand-logo">SATINÉ</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>Навігація</h4>
+        <ul class="footer-list">
+          <li><a href="../index.html">Головна</a></li>
+          <li><a href="products.html">Каталог</a></li>
+          <li><a href="../index.html#about">Про нас</a></li>
+          <li><a href="../index.html#faq">FAQ</a></li>
+          <li><a href="../cart.html">Кошик</a></li>
+          <li><a href="../account.html">Акаунт</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Контакти</h4>
+        <ul class="footer-list">
+          <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram: @satine_ua</a></li>
+          <li><a href="mailto:satine.ua@gmail.com">Email: satine.ua@gmail.com</a></li>
+          <li><a href="tel:+380954628298">+38(095)4628298</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

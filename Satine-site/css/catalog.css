@@ -1,0 +1,295 @@
+/* Стилі сторінок каталогу та рубрик SATINÉ (box model + макет Figma) */
+:root {
+  --catalog-bg: #F3EFE6;
+  --catalog-border: #7F6844;
+  --catalog-crumb: rgba(62, 61, 54, 0.88);
+  --catalog-sep: rgba(48, 47, 40, 0.5);
+  --star-color: #302F28;
+}
+
+.catalog-body {
+  background-color: var(--catalog-bg);
+}
+
+.catalog-main {
+  padding: 32px 0 96px;
+  background-color: var(--catalog-bg);
+}
+
+.catalog-container {
+  max-width: 1280px;
+}
+
+/* ================= ХЛІБНІ КРИХТИ ================= */
+.breadcrumbs {
+  margin-bottom: 32px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--catalog-crumb);
+}
+
+.crumb-link {
+  display: inline-block;
+  color: var(--catalog-crumb);
+  transition: color 0.2s ease;
+}
+
+.crumb-link:hover,
+.crumb-link:focus-visible {
+  color: var(--olive);
+  text-decoration: underline;
+  outline: none;
+}
+
+.crumb-sep {
+  display: inline-block;
+  margin: 0 10px;
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--catalog-sep);
+  letter-spacing: -2px;
+}
+
+.crumb-current {
+  display: inline-block;
+  color: var(--catalog-crumb);
+}
+
+/* ================= НАВІГАЦІЯ ПО РУБРИКАХ ================= */
+.category-nav {
+  margin-bottom: 48px;
+  padding: 22px 26px;
+  background-color: var(--bg-accent);
+  border: 1px solid rgba(48, 47, 40, 0.2);
+  border-radius: 20px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.cat-group {
+  float: left;
+  width: 25%;
+  padding-right: 16px;
+}
+
+.cat-group:last-child {
+  padding-right: 0;
+}
+
+.cat-all-link,
+.cat-heading {
+  display: inline-block;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+  transition: color 0.2s ease;
+}
+
+.cat-all-link:hover,
+.cat-all-link:focus-visible,
+.cat-heading:hover,
+.cat-heading:focus-visible {
+  color: var(--olive);
+  text-decoration: underline;
+  outline: none;
+}
+
+.cat-list {
+  list-style: none;
+}
+
+.cat-list li {
+  margin-bottom: 6px;
+  font-size: 16px;
+  color: var(--text-dark);
+}
+
+.cat-list li a {
+  display: inline-block;
+  padding: 2px 0;
+  transition: color 0.2s ease;
+}
+
+.cat-list li a:hover,
+.cat-list li a:focus-visible,
+.cat-list li a[aria-current="page"] {
+  color: var(--olive);
+  font-weight: 600;
+  text-decoration: underline;
+  outline: none;
+}
+
+/* ================= СІТКА КАРТОК ТОВАРІВ ================= */
+.catalog-grid {
+  font-size: 0;
+  text-align: left;
+  padding-left: 75px;
+}
+
+.product-card {
+  display: inline-block;
+  vertical-align: top;
+  width: 264px;
+  margin-right: 175px;
+  margin-bottom: 84px;
+  border: 2px solid var(--catalog-border);
+  border-radius: 32px;
+  background-color: var(--catalog-bg);
+  overflow: hidden;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Кожна 3-тя картка в рядку без правого відступу */
+.product-card:nth-child(3n) {
+  margin-right: 0;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(48, 47, 40, 0.08);
+}
+
+/* Верхня частина картки з фото */
+.product-img-box {
+  display: block;
+  width: 100%;
+  height: 364px;
+  background-color: #FFFFFF;
+  border-bottom: 2px solid var(--catalog-border);
+  overflow: hidden;
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Нижня інформаційна частина картки */
+.product-info {
+  padding: 14px 22px 18px;
+  background-color: var(--catalog-bg);
+}
+
+.product-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #000000;
+  margin-bottom: 6px;
+}
+
+.product-title a:hover,
+.product-title a:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}
+
+/* Рейтинг зірочками та (_) */
+.product-rating {
+  margin-bottom: 10px;
+  line-height: 1.1;
+}
+
+.stars {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: var(--star-color);
+}
+
+.rating-count {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #000000;
+}
+
+/* Ціна */
+.product-price {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #000000;
+  margin-bottom: 14px;
+}
+
+/* Кнопка "В кошик" */
+.add-to-cart-btn {
+  display: block;
+  width: 138px;
+  height: 41px;
+  line-height: 37px;
+  margin: 0 auto;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: #000000;
+  background-color: var(--catalog-bg);
+  border: 2px solid var(--catalog-border);
+  border-radius: 22.5px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.add-to-cart-btn:hover,
+.add-to-cart-btn:focus-visible {
+  background-color: var(--catalog-border);
+  color: var(--catalog-bg);
+  outline: none;
+}
+
+/* ================= АДАПТИВНІСТЬ ================= */
+@media (max-width: 1280px) {
+  .catalog-grid {
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .product-card,
+  .product-card:nth-child(3n) {
+    text-align: left;
+    margin-right: 48px;
+    margin-bottom: 56px;
+  }
+}
+
+@media (max-width: 900px) {
+  .cat-group {
+    float: none;
+    width: 100%;
+    padding-right: 0;
+    margin-bottom: 16px;
+  }
+
+  .cat-group:last-child {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .breadcrumbs {
+    font-size: 22px;
+    margin-bottom: 24px;
+  }
+
+  .crumb-sep {
+    font-size: 20px;
+    margin: 0 6px;
+  }
+
+  .product-card,
+  .product-card:nth-child(3n) {
+    display: block;
+    margin: 0 auto 36px;
+  }
+}
