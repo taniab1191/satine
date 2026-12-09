@@ -1,0 +1,189 @@
+/* стилі для блоків, які вставляє сервер */
+.ssr-greeting {
+  padding: 28px 0;
+  background-color: var(--bg-accent);
+  color: var(--text-dark);
+  text-align: center;
+}
+.ssr-greeting.ssr-night,
+.ssr-greeting.ssr-evening {
+  background-color: var(--text-dark);
+  color: var(--bg-main);
+}
+.ssr-greeting-title {
+  margin: 0 0 6px;
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+}
+.ssr-greeting-text {
+  margin: 0;
+  font-size: 18px;
+}
+.ssr-link {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.ssr-reviews {
+  max-width: 760px;
+  margin: 40px auto 10px;
+  padding: 0 16px;
+}
+.ssr-reviews-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  margin: 0 0 14px;
+}
+.ssr-review-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ssr-review {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--bg-accent);
+}
+.ssr-review-head {
+  margin: 0 0 4px;
+}
+.ssr-stars {
+  color: var(--olive);
+  letter-spacing: 1px;
+}
+.ssr-review-head time {
+  opacity: 0.7;
+  font-size: 0.9em;
+}
+.ssr-review-text {
+  margin: 0;
+}
+.ssr-pages {
+  margin: 14px 0;
+}
+.ssr-page {
+  display: inline-block;
+  min-width: 32px;
+  padding: 4px 8px;
+  margin-right: 6px;
+  border: 1px solid var(--olive);
+  border-radius: 16px;
+  text-align: center;
+  color: var(--text-dark);
+  text-decoration: none;
+}
+.ssr-page.is-current {
+  background-color: var(--olive);
+  color: var(--bg-main);
+}
+.ssr-review-form {
+  margin-top: 18px;
+}
+.ssr-label {
+  display: block;
+  margin-bottom: 10px;
+}
+.ssr-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--text-dark);
+  border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+}
+.ssr-btn {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 20px;
+  background-color: var(--olive);
+  color: var(--bg-main);
+  font: inherit;
+  cursor: pointer;
+}
+.ssr-form-status.is-error { color: #9b2c2c; }
+.ssr-form-status.is-success { color: var(--olive); }
+.ssr-logout-form {
+  margin: 10px 0 0;
+}
+.account-banner .ssr-btn {
+  font-size: 16px;
+}
+
+/* зірки у формі відгуку */
+.ssr-star-input {
+  margin: 0 0 10px;
+  padding: 0;
+  border: none;
+}
+.ssr-star-row {
+  display: inline-flex;
+  flex-direction: row-reverse;
+}
+.ssr-star-row input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.ssr-star-row label {
+  padding: 0 3px;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--bg-accent);
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.ssr-star-row input:checked ~ label {
+  color: var(--olive);
+}
+/* при наведенні — підсвітка до курсора */
+.ssr-star-row:hover input ~ label {
+  color: var(--bg-accent);
+}
+.ssr-star-row:hover input + label:hover,
+.ssr-star-row:hover input + label:hover ~ label {
+  color: var(--olive);
+}
+.ssr-star-row .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.ssr-star-row label:hover {
+  transform: scale(1.15);
+}
+.ssr-star-row input:focus-visible + label {
+  outline: 2px solid var(--olive);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* рейтинг під назвою товару */
+.product-rating-summary {
+  display: inline-block;
+  margin: 4px 0 14px;
+  color: var(--text-dark);
+  text-decoration: none;
+  font-size: 18px;
+}
+.product-rating-summary .ssr-stars {
+  font-size: 22px;
+}
+.product-rating-summary:hover .product-rating-text,
+.product-rating-summary:focus-visible .product-rating-text {
+  text-decoration: underline;
+}
+
+
+.ssr-more-btn {
+  margin: 14px 0 4px;
+}
+.ssr-more-btn[hidden] {
+  display: none;
+}
