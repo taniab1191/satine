@@ -49,6 +49,29 @@
     return true;
   }
 
+  // через сервер (http) форми йдуть на /api, як файл — лише перевірка в браузері
+  const HAS_SERVER = window.location.protocol.indexOf('http') === 0;
+
+  function postJson(url, data) {
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify(data)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (body) {
+        if (!res.ok) throw new Error(body.error || 'Помилка сервера.');
+        return body;
+      });
+    });
+  }
+
+  function rememberUser(user) {
+    try {
+      localStorage.setItem('satine_user', JSON.stringify({ name: user.name, email: user.email, phone: user.phone }));
+    } catch (e) { /* сховище недоступне */ }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     // 1. Показати / приховати пароль по кліку на іконку "ока"
     const eyeButtons = document.querySelectorAll('.auth-eye-btn');
@@ -143,10 +166,24 @@
 
         if (!okContact || !okPass) return;
 
-        setStatus(loginStatus, 'Дані перевірено. Переходимо до акаунту...', 'is-success');
-        window.setTimeout(function () {
-          window.location.href = 'account.html';
-        }, 350);
+        if (!HAS_SERVER) {
+          setStatus(loginStatus, 'Дані перевірено. Переходимо до акаунту...', 'is-success');
+          window.setTimeout(function () {
+            window.location.href = 'account.html';
+          }, 350);
+          return;
+        }
+
+        setStatus(loginStatus, 'Перевіряємо дані...', null);
+        postJson('/api/login', { contact: loginContact.value.trim(), password: loginPassword.value })
+          .then(function (body) {
+            rememberUser(body.user);
+            setStatus(loginStatus, 'Вхід виконано. Переходимо до акаунту...', 'is-success');
+            window.location.href = 'account.html';
+          })
+          .catch(function (err) {
+            setStatus(loginStatus, err.message, 'is-error');
+          });
       });
     }
 
@@ -185,16 +222,28 @@
         const okPass = validatePassword(regPassword, regStatus, 8);
         if (!okPass) return;
 
-        try {
-          localStorage.setItem('satine_user', JSON.stringify({
-            name: regName.value.trim(),
-            email: regEmail.value.trim(),
-            phone: regPhone.value.trim()
-          }));
-        } catch (err) { /* сховище недоступне */ }
+        if (!HAS_SERVER) {
+          rememberUser({ name: regName.value.trim(), email: regEmail.value.trim(), phone: regPhone.value.trim() });
+          regForm.reset();
+          setStatus(regStatus, 'Реєстрацію виконано успішно. Тепер можна увійти.', 'is-success');
+          return;
+        }
 
-        regForm.reset();
-        setStatus(regStatus, 'Реєстрацію виконано успішно. Тепер можна увійти.', 'is-success');
+        setStatus(regStatus, 'Створюємо акаунт...', null);
+        postJson('/api/register', {
+          email: regEmail.value.trim(),
+          name: regName.value.trim(),
+          phone: regPhone.value.trim(),
+          password: regPassword.value
+        })
+          .then(function (body) {
+            rememberUser(body.user);
+            setStatus(regStatus, 'Реєстрацію виконано успішно. Переходимо до акаунту...', 'is-success');
+            window.location.href = 'account.html';
+          })
+          .catch(function (err) {
+            setStatus(regStatus, err.message, 'is-error');
+          });
       });
     }
   });

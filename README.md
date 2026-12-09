@@ -76,6 +76,19 @@ server/
 └── db.js       SQLite (вбудований node:sqlite): таблиці users, sessions, reviews, favorites
 ```
 
+### Авторизація
+
+| Метод | Шлях | Що робить |
+|---|---|---|
+| POST | `/api/register` | email, name, phone, password → новий користувач + сесія (201) |
+| POST | `/api/login` | contact (email або телефон), password → сесія |
+| POST | `/api/logout` | видаляє сесію; для форми — редірект на `auth.html` |
+| GET | `/api/me` | поточний користувач або 401 |
+
+Пароль зберігається як `salt:hash` (`crypto.scryptSync`), перевірка через `timingSafeEqual`. Сесія — випадковий токен у cookie `satine_sid` (httpOnly, sameSite=lax, 7 днів), записи в таблиці `sessions`.
+
+`js/auth.js`: якщо сайт відкрито через сервер, форми входу та реєстрації надсилаються на `/api` і показують помилки сервера; якщо як файл — лише перевірка в браузері, як у лаб. 3.
+
 База створюється автоматично в `server/data/satine.db` під час першого запуску. `css/server.css` — стилі для блоків, які згодом вставлятиме сервер.
 
 Потрібен Node.js 22.13 або новіший.
