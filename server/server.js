@@ -2,6 +2,7 @@
 'use strict';
 
 const express = require('express');
+const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const db = require('./db');
@@ -10,6 +11,15 @@ const PORT = process.env.PORT || 3000;
 const SITE_DIR = path.join(__dirname, '..', 'Satine-site');
 const COOKIE_NAME = 'satine_sid';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 function parseCookies(header) {
   const out = {};
@@ -94,6 +104,65 @@ function destroySession(req, res) {
   res.clearCookie(COOKIE_NAME, { path: '/' });
 }
 
+function kyivHour() {
+  return Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Europe/Kyiv' }).format(new Date()));
+}
+
+function timeOfDay(req) {
+  // ?time=night і т.д. — щоб потестити без очікування
+  const forced = String(req.query.time || '');
+  if (['morning', 'day', 'evening', 'night'].includes(forced)) return forced;
+  const h = kyivHour();
+  if (h >= 5 && h < 12) return 'morning';
+  if (h >= 12 && h < 18) return 'day';
+  if (h >= 18 && h < 23) return 'evening';
+  return 'night';
+}
+
+const GREETINGS = {
+  morning: { hello: 'Доброго ранку', tip: 'Ранковий ритуал: очищення, тонер та легкий зволожувальний крем.' },
+  day: { hello: 'Доброго дня', tip: 'Вдень не забувайте про SPF і зволоження шкіри.' },
+  evening: { hello: 'Доброго вечора', tip: 'Вечірній догляд: ретельне очищення та живильна маска.' },
+  night: { hello: 'Доброї ночі', tip: 'Нічний режим: шкіра відновлюється — саме час для нічної маски.' }
+};
+
+function renderGreeting(req, user) {
+  const period = timeOfDay(req);
+  const g = GREETINGS[period];
+  const who = user ? ', ' + escapeHtml(user.name) : '';
+  const action = user
+    ? '<a class="ssr-link" href="account.html">Перейти до кабінету</a>'
+    : '<a class="ssr-link" href="auth.html#register">Зареєструйтеся</a>, щоб отримати персональні поради.';
+  return (
+    '<section class="ssr-greeting ssr-' + period + '" aria-live="polite">' +
+    '<div class="container">' +
+    '<p class="ssr-greeting-title">' + g.hello + who + '!</p>' +
+    '<p class="ssr-greeting-text">' + g.tip + ' ' + action + '</p>' +
+    '</div></section>'
+  );
+}
+
+function renderAccountSummary(user) {
+  const since = new Date(user.createdAt).toLocaleDateString('uk-UA', { timeZone: 'Europe/Kyiv' });
+  return (
+    '<div class="client-summary-box">' +
+    '<p class="client-summary-line"><strong>Клієнт:</strong> ' + escapeHtml(user.name) + '</p>' +
+    '<p class="client-summary-line"><strong>Телефон:</strong> ' + escapeHtml(user.phone) + '</p>' +
+    '<p class="client-summary-line"><strong>Email:</strong> ' + escapeHtml(user.email) + '</p>' +
+    '<p class="client-summary-line"><strong>З нами з:</strong> ' + escapeHtml(since) + '</p>' +
+    '</div>'
+  );
+}
+
+function sendPage(res, file, transform) {
+  fs.readFile(path.join(SITE_DIR, file), 'utf8', function (err, html) {
+    if (err) return res.status(404).send('Not found');
+    html = html.replace('</head>', '  <link rel="stylesheet" href="/css/server.css" />\n</head>');
+    res.set('Cache-Control', 'no-store');
+    res.type('html').send(transform(html));
+  });
+}
+
 const app = express();
 
 app.use(express.json({ limit: '20kb' }));
@@ -153,6 +222,22 @@ app.get('/api/me', function (req, res) {
   const user = currentUser(req);
   if (!user) return res.status(401).json({ error: 'Не авторизовано.' });
   res.json({ user: publicUser(user) });
+});
+
+app.get(['/', '/index.html'], function (req, res) {
+  const user = currentUser(req);
+  sendPage(res, 'index.html', (html) => html.replace('<!--SSR:greeting-->', () => renderGreeting(req, user)));
+});
+
+app.get('/account.html', function (req, res) {
+  const user = currentUser(req);
+  if (!user) return res.redirect(302, '/auth.html#login');
+  sendPage(res, 'account.html', (html) =>
+    html
+      .replace(/<!--SSR:account-start-->[\s\S]*?<!--SSR:account-end-->/, () => renderAccountSummary(user))
+      .replace('<!--SSR:logout-->',
+        '<form class="ssr-logout-form" action="/api/logout" method="post">' +
+        '<button type="submit" class="ssr-btn">Вийти з акаунту</button></form>'));
 });
 
 app.use(express.static(SITE_DIR));

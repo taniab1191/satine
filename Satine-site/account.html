@@ -91,6 +91,7 @@
   <div class="account-banner">
     <div class="container account-banner-inner">
       <h1 class="account-page-title">Особистий кабінет</h1>
+      <!--SSR:logout-->
     </div>
   </div>
 
@@ -177,11 +178,13 @@
             <h2 class="account-section-title">Контактна інформація</h2>
             <p class="account-section-desc">Дані клієнта, які використовуються для оформлення замовлень та зв'язку.</p>
 
+            <!--SSR:account-start-->
             <div class="client-summary-box">
               <p class="client-summary-line"><strong>Клієнт:</strong> Олена Коваленко</p>
               <p class="client-summary-line"><strong>Телефон:</strong> +38(095)4628298</p>
               <p class="client-summary-line"><strong>Email:</strong> olena.kovalenko@example.com</p>
             </div>
+            <!--SSR:account-end-->
 
             <form class="account-form" action="#" method="post">
               <div class="account-field-row clearfix">
