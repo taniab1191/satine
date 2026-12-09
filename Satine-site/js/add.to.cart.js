@@ -98,7 +98,7 @@
   window.addEventListener('storage', updateCartBadge);
 
   document.addEventListener('click', function (event) {
-    const btn = event.target.closest('.add-to-cart-btn, .product-buy-btn');
+    const btn = event.target.closest('.add-to-cart-btn, .product-buy-btn, .fav-cart-btn');
     if (!btn) return;
 
     event.preventDefault();
@@ -108,12 +108,12 @@
     let rawImg = '';
     let rawHref = '';
 
-    const card = btn.closest('.product-card');
+    const card = btn.closest('.product-card, .fav-card');
     if (card) {
-      const titleEl = card.querySelector('.product-title a, .product-title');
-      const priceEl = card.querySelector('.product-price');
-      const imgEl = card.querySelector('.product-img');
-      const linkEl = card.querySelector('.product-title a, .product-img-box');
+      const titleEl = card.querySelector('.product-title a, .product-title, .fav-title');
+      const priceEl = card.querySelector('.product-price, .fav-price');
+      const imgEl = card.querySelector('.product-img, .fav-img');
+      const linkEl = card.querySelector('.product-title a, .product-img-box, .fav-title a');
 
       title = titleEl ? titleEl.textContent.trim() : title;
       price = priceEl ? parsePrice(priceEl.textContent) : 0;

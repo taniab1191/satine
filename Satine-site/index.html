@@ -11,6 +11,7 @@
 </head>
 <body>
 
+  <!-- Шапка сайту та навігація -->
  <!-- Шапка сайту з випадаючим меню каталогу -->
   <header class="site-header" id="top" role="banner">
     <div class="container header-box">
@@ -74,7 +75,7 @@
           </svg>
         </a>
 
-        <!-- Іконка акаунта -->
+        <!-- Єдина кнопка акаунту / входу та реєстрації -->
         <a href="auth.html" class="icon-btn icon-only" aria-label="Вхід, реєстрація та акаунт" title="Акаунт / Вхід / Реєстрація">
           <svg class="ui-icon" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
             <circle cx="16" cy="9.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2.4"/>
@@ -87,7 +88,7 @@
 
   <main id="main-content" role="main">
 
-    <!-- Hero -->
+    <!-- Перший екран (Hero) -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-overlay">
         <div class="container hero-content">
@@ -98,7 +99,7 @@
       </div>
     </section>
 
-    <!-- Ніша (<map> / <area>) -->
+    <!-- Інтерактивна полиця продуктів (карта посилань <map> / <area>) -->
     <section class="section-shelf" aria-labelledby="shelf-heading">
       <h2 id="shelf-heading" class="shelf-title">Дізнайся більше</h2>
 
@@ -114,16 +115,16 @@
         />
 
         <map name="satine-shelf-map" id="satine-shelf-map">
-          <!-- Верхня полиця -->
+          <!-- Верхня полиця (зліва направо) -->
           <area shape="rect" coords="390,55,445,165" href="products/lip.balm.html" alt="Lip Balm" title="Lip Balm" />
           <area shape="rect" coords="545,10,630,165" href="products/face.serum.html" alt="Face Serum" title="Face Serum" />
 
-          <!-- Середня полиця -->
+          <!-- Середня полиця (зліва направо) -->
           <area shape="rect" coords="255,215,375,350" href="products/body.butter.html" alt="Body Butter" title="Body Butter" />
           <area shape="rect" coords="460,195,555,350" href="products/tan.html" alt="Tanning Cream" title="Tanning Cream" />
           <area shape="rect" coords="635,215,755,350" href="products/body.scrub.html" alt="Body Scrub" title="Body Scrub" />
 
-          <!-- Нижня полиця -->
+          <!-- Нижня полиця (зліва направо) -->
           <area shape="rect" coords="250,360,355,540" href="products/cleansing.gel.html" alt="Gel Cleanser" title="Gel Cleanser" />
           <area shape="rect" coords="440,425,575,540" href="products/hair.mask.html" alt="Hair Mask" title="Hair Mask" />
           <area shape="rect" coords="655,360,765,540" href="products/shampoo.html" alt="Nourishing Shampoo" title="Nourishing Shampoo" />
@@ -131,7 +132,7 @@
       </figure>
     </section>
 
-   <!--"Про нас" -->
+   <!-- Секція "Про нас" (розміщується перед FAQ) -->
     <section id="about" class="section-about" aria-labelledby="about-heading">
       <div class="container">
         <h2 id="about-heading" class="section-title">Про нас</h2>
@@ -140,7 +141,7 @@
         </p>
       </div>
 
-      <!-- 1. Історія бренду -->
+      <!-- 1. Історія бренду (фото зліва, текст справа на бежевому тлі) -->
       <article class="feature-band clearfix" aria-labelledby="history-heading">
         <div class="container">
           <img
@@ -163,7 +164,7 @@
         </div>
       </article>
 
-      <!-- 2. Наша філософія -->
+      <!-- 2. Наша філософія (фонове фото на всю ширину із затемненням, світлий текст зліва) -->
       <article id="philosophy" class="philosophy-band" aria-labelledby="philosophy-heading">
         <div class="philosophy-overlay">
           <div class="container clearfix">
@@ -183,7 +184,7 @@
         </div>
       </article>
 
-      <!-- 3. Наш підхід до якості -->
+      <!-- 3. Наш підхід до якості (фото зліва, текст справа на бежевому тлі) -->
       <article id="quality" class="feature-band feature-band-last clearfix" aria-labelledby="quality-heading">
         <div class="container">
           <img
@@ -207,7 +208,7 @@
       </article>
     </section>
 
-    <!-- FAQ -->
+    <!-- Секція FAQ -->
     <section id="faq" class="section-faq" aria-labelledby="faq-heading">
       <div class="container">
         <h2 id="faq-heading" class="section-title">FAQ</h2>
@@ -248,7 +249,7 @@
 
   </main>
 
-  <!-- Колонтитул -->
+  <!-- Колонтитул з інформацією для зв'язку -->
   <footer id="contacts" class="site-footer" role="contentinfo">
     <div class="container footer-box clearfix">
       <div class="footer-col footer-brand">
@@ -297,5 +298,8 @@
       </div>
     </div>
   </footer>
+  <script src="js/add.to.cart.js"></script>
+  <script src="js/index.js" defer></script>
+  <script src="js/favorites.js"></script>
 </body>
 </html>

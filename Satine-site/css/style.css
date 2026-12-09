@@ -786,3 +786,51 @@ a[href^="tel:"]:hover {
     margin: 0 0 24px 0;
   }
 }
+/* кнопка ♡ «Обрані» */
+.product-card {
+  position: relative;
+}
+
+.fav-toggle-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--olive);
+  border-radius: 50%;
+  background-color: var(--bg-main);
+  color: var(--olive);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.fav-toggle-btn:hover,
+.fav-toggle-btn:focus-visible {
+  transform: scale(1.08);
+  outline: none;
+}
+
+.fav-toggle-btn.is-active {
+  background-color: var(--olive);
+  color: var(--bg-main);
+}
+
+.fav-toggle-btn.fav-toggle-detail {
+  position: static;
+  margin-left: 16px;
+  vertical-align: middle;
+}
+
+.fav-empty {
+  margin: 0;
+  font-size: 18px;
+}
+
+.fav-empty a {
+  color: inherit;
+  text-decoration: underline;
+}
