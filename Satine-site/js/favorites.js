@@ -3,6 +3,7 @@
   'use strict';
 
   var FAV_KEY = 'satine_favorites';
+  var SYNCED_KEY = 'satine_favorites_synced'; // список у localStorage взято з акаунту
 
   function rootPrefix() {
     var el = document.currentScript;
@@ -25,7 +26,11 @@
       headers: body ? { 'Content-Type': 'application/json', Accept: 'application/json' } : { Accept: 'application/json' },
       body: body ? JSON.stringify(body) : undefined
     }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (!res.ok) {
+        var err = new Error('HTTP ' + res.status);
+        err.status = res.status;
+        throw err;
+      }
       return res.json();
     });
   }
@@ -63,9 +68,20 @@
           });
         }, Promise.resolve(null)).then(function (last) {
           saveFromServer(last || body);
+          try { localStorage.setItem(SYNCED_KEY, '1'); } catch (e) { /* без сховища */ }
         });
       })
-      .catch(function () { /* гість або без сервера */ });
+      .catch(function (err) {
+        // після виходу з акаунту не лишаємо його обрані в браузері
+        if (err.status !== 401) return;
+        try {
+          if (!localStorage.getItem(SYNCED_KEY)) return;
+          localStorage.removeItem(SYNCED_KEY);
+        } catch (e) { return; }
+        writeFavs([]);
+        syncButtons();
+        renderAccount();
+      });
   }
 
   function readFavs() {

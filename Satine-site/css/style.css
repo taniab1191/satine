@@ -50,10 +50,6 @@ a {
 }
 
 /* ================= ШАПКА ТА НАВІГАЦІЯ ================= */
-.icon-btn.icon-only {
-  position: relative;
-}
-
 .cart-count-badge {
   position: absolute;
   top: -2px;
@@ -77,12 +73,6 @@ a {
 
 .add-to-cart-btn.is-added {
   opacity: 0.85;
-}
-
-.site-header {
-  background-color: var(--bg-accent);
-  border-bottom: 1px solid rgba(48, 47, 40, 0.15);
-  padding: 16px 0;
 }
 
 .header-box {
@@ -135,6 +125,7 @@ a {
 }
 
 .icon-btn.icon-only {
+  position: relative;
   display: inline-block;
   vertical-align: middle;
   margin-left: 12px;
@@ -383,38 +374,6 @@ a {
   color: var(--text-dark);
 }
 
-/* ================= СЕКЦІЯ "ПРО НАС" ================= */
-.section-about {
-  padding-top: 72px;
-}
-
-.section-title {
-  font-size: 48px;
-  font-weight: 700;
-  text-align: center;
-  color: var(--text-dark);
-  margin-bottom: 24px;
-}
-
-/* Псевдоелемент ::after */
-.section-title::after {
-  content: "";
-  display: block;
-  width: 80px;
-  height: 2px;
-  background-color: var(--olive);
-  margin: 12px auto 0;
-}
-
-.about-lead {
-  max-width: 834px;
-  margin: 0 auto 48px;
-  font-size: 24px;
-  font-weight: 700;
-  text-align: center;
-  color: var(--text-muted);
-}
-
 /* ================= ІНТЕРАКТИВНА ПОЛИЦЯ ПРОДУКТІВ ================= */
 .section-shelf {
   position: relative;
@@ -472,6 +431,7 @@ area {
     height: auto;
   }
 }
+
 /* ================= СЕКЦІЯ "ПРО НАС" ================= */
 .section-about {
   padding-top: 72px;
@@ -486,6 +446,7 @@ area {
   margin-bottom: 24px;
 }
 
+/* Псевдоелемент ::after */
 .section-title::after {
   content: "";
   display: block;
@@ -649,6 +610,18 @@ area {
 .faq-item p a {
   text-decoration: underline;
   color: var(--olive);
+}
+
+.faq-steps {
+  margin-top: 8px;
+  padding-left: 28px;
+  font-size: 22px;
+  color: var(--text-dark);
+  list-style: decimal;
+}
+
+.faq-steps li + li {
+  margin-top: 4px;
 }
 
 /* ================= ФУТЕР ================= */

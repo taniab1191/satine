@@ -299,7 +299,7 @@
   font-size: 24px;
   font-weight: 700;
 }
-/* Полноэкранный экран подтверждения заказа */
+/* Повноекранне підтвердження замовлення */
 .checkout-modal-backdrop {
   position: fixed;
   inset: 0;

@@ -37,12 +37,18 @@
     more.className = 'ssr-btn ssr-more-btn';
     more.textContent = 'Показати ще відгуки';
     list.insertAdjacentElement('afterend', more);
-    if (nav) nav.hidden = true;
 
     function updateMore(hasMore) {
       more.hidden = !hasMore;
     }
-    updateMore(page < pages);
+
+    // відкрили ?page=2 і далі — лишаємо звичайні посилання, щоб можна було повернутись на 1-шу
+    if (page > 1) {
+      updateMore(false);
+    } else {
+      if (nav) nav.hidden = true;
+      updateMore(page < pages);
+    }
 
     function updateRating(rating) {
       if (title) title.textContent = 'Відгуки (' + rating.count + ')';
@@ -73,7 +79,10 @@
           if (!res.ok) throw new Error('HTTP ' + res.status);
           var hasMore = res.headers.get('X-Has-More') === 'true';
           return res.text().then(function (html) {
-            if (replace) list.innerHTML = '';
+            if (replace) {
+              list.innerHTML = '';
+              if (nav) nav.hidden = true;
+            }
             list.insertAdjacentHTML('beforeend', html);
             page = n;
             updateMore(hasMore);

@@ -78,23 +78,11 @@
       });
     });
 
-    // 3. Видалення картки з "Обрані" (подія click)
-    const removeButtons = document.querySelectorAll('.fav-remove-btn');
-    removeButtons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        const card = btn.closest('.fav-card');
-        if (card) {
-          card.remove();
-        }
-      });
-    });
-
-    // 4. Валідація форми контактної інформації (#sec-contacts)
+    // 3. Валідація форми контактної інформації (#sec-contacts)
     const contactForm = document.querySelector('#sec-contacts form');
     const firstNameInput = document.getElementById('acc-firstname');
     const phoneInput = document.getElementById('acc-phone');
     const emailInput = document.getElementById('acc-email');
-
     const lastNameInput = document.getElementById('acc-lastname');
 
     if (contactForm && firstNameInput && phoneInput && emailInput) {
@@ -159,7 +147,7 @@
       });
     }
 
-    // 5. Валідація форми зміни пароля (#sec-password)
+    // 4. Валідація форми зміни пароля (#sec-password)
     const pwdForm = document.querySelector('#sec-password form');
     const pwdCurrent = document.getElementById('pwd-current');
     const pwdNew = document.getElementById('pwd-new');

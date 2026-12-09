@@ -10,10 +10,11 @@
     }
   }
 
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
   function validateContact(input, statusEl) {
     if (!input) return false;
     const raw = input.value.trim();
-    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     const digits = raw.replace(/\D/g, '');
 
     if (!raw) {
@@ -21,11 +22,32 @@
       return false;
     }
 
-    if (!emailRe.test(raw) && (digits.length < 10 || digits.length > 13)) {
+    if (!EMAIL_RE.test(raw) && (digits.length < 10 || digits.length > 13)) {
       setStatus(statusEl, 'Вкажіть коректний Email або номер телефону.', 'is-error');
       return false;
     }
 
+    setStatus(statusEl, '', null);
+    return true;
+  }
+
+  function validateEmail(input, statusEl) {
+    if (!input) return false;
+    if (!EMAIL_RE.test(input.value.trim())) {
+      setStatus(statusEl, 'Вкажіть коректний Email.', 'is-error');
+      return false;
+    }
+    setStatus(statusEl, '', null);
+    return true;
+  }
+
+  function validatePhone(input, statusEl) {
+    if (!input) return false;
+    const digits = input.value.replace(/\D/g, '');
+    if (digits.length < 10 || digits.length > 13) {
+      setStatus(statusEl, 'Вкажіть коректний номер телефону.', 'is-error');
+      return false;
+    }
     setStatus(statusEl, '', null);
     return true;
   }
@@ -69,6 +91,11 @@
   function rememberUser(user) {
     try {
       localStorage.setItem('satine_user', JSON.stringify({ name: user.name, email: user.email, phone: user.phone }));
+      // обрані попереднього акаунту не мають потрапити в новий
+      if (localStorage.getItem('satine_favorites_synced')) {
+        localStorage.removeItem('satine_favorites');
+        localStorage.removeItem('satine_favorites_synced');
+      }
     } catch (e) { /* сховище недоступне */ }
   }
 
@@ -202,7 +229,11 @@
       regForm.appendChild(regStatus);
 
       regEmail.addEventListener('blur', function () {
-        validateContact(regEmail, regStatus);
+        validateEmail(regEmail, regStatus);
+      });
+
+      regPhone.addEventListener('blur', function () {
+        validatePhone(regPhone, regStatus);
       });
 
       regPassword.addEventListener('blur', function () {
@@ -211,13 +242,15 @@
 
       regForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        const okEmail = validateContact(regEmail, regStatus);
-        if (!okEmail) return;
+        if (!validateEmail(regEmail, regStatus)) return;
 
-        if (regName.value.trim().length < 2) {
-          setStatus(regStatus, 'Введіть ім’я (щонайменше 2 символи).', 'is-error');
+        const nameLen = regName.value.trim().length;
+        if (nameLen < 2 || nameLen > 40) {
+          setStatus(regStatus, 'Введіть ім’я (2–40 символів).', 'is-error');
           return;
         }
+
+        if (!validatePhone(regPhone, regStatus)) return;
 
         const okPass = validatePassword(regPassword, regStatus, 8);
         if (!okPass) return;

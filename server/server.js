@@ -90,7 +90,8 @@ function publicUser(user) {
 function createSession(res, userId) {
   const token = crypto.randomBytes(32).toString('hex');
   db.createSession(token, userId, Date.now() + SESSION_TTL_MS);
-  res.cookie(COOKIE_NAME, token, { httpOnly: true, sameSite: 'lax', maxAge: SESSION_TTL_MS, path: '/' });
+  // secure лише по https (напр. на Render), щоб локально по http cookie теж працював
+  res.cookie(COOKIE_NAME, token, { httpOnly: true, sameSite: 'lax', secure: res.req.secure, maxAge: SESSION_TTL_MS, path: '/' });
 }
 
 function currentUser(req) {
@@ -104,7 +105,7 @@ function currentUser(req) {
 function destroySession(req, res) {
   const token = parseCookies(req.headers.cookie)[COOKIE_NAME];
   if (token) db.deleteSession(token);
-  res.clearCookie(COOKIE_NAME, { path: '/' });
+  res.clearCookie(COOKIE_NAME, { httpOnly: true, sameSite: 'lax', secure: req.secure, path: '/' });
 }
 
 function kyivHour() {
@@ -287,6 +288,7 @@ function sendPage(res, file, transform) {
 }
 
 const app = express();
+app.set('trust proxy', 1); // за проксі хостингу req.secure береться з X-Forwarded-Proto
 
 app.use(express.json({ limit: '20kb' }));
 app.use(express.urlencoded({ extended: false, limit: '20kb' }));

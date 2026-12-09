@@ -96,8 +96,8 @@ module.exports = {
         properties: {
           url: { type: 'string', example: 'products/tan.html' },
           title: { type: 'string', example: 'Tanning Cream' },
-          price: { type: 'string', example: '700 UAH' },
-          img: { type: 'string', example: 'img/tan.jpg' },
+          price: { type: 'string', example: '800 UAH' },
+          img: { type: 'string', example: 'img/tanning cream.jpg' },
           addedAt: { type: 'string', format: 'date-time', example: '2026-12-08T18:43:35.767Z' }
         }
       }
@@ -355,8 +355,8 @@ module.exports = {
                   action: { type: 'string', enum: ['add', 'remove', 'toggle'], default: 'toggle' },
                   url: { type: 'string', description: 'Шлях `products/<slug>.html` існуючого товару', example: 'products/tan.html' },
                   title: { type: 'string', maxLength: 80, example: 'Tanning Cream' },
-                  price: { type: 'string', maxLength: 20, example: '700 UAH' },
-                  img: { type: 'string', description: 'Шлях `img/...`', example: 'img/tan.jpg' }
+                  price: { type: 'string', maxLength: 20, example: '800 UAH' },
+                  img: { type: 'string', description: 'Шлях `img/...`', example: 'img/tanning cream.jpg' }
                 }
               }
             }

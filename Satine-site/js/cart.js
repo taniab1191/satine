@@ -204,11 +204,12 @@
       }
     }
     if (giftSelect) {
-      giftSelect.value = localStorage.getItem(GIFT_KEY) || '';
-      if (giftSelect.value !== '' && !GIFTS[giftSelect.value]) giftSelect.value = '';
+      var savedGift = '';
+      try { savedGift = localStorage.getItem(GIFT_KEY) || ''; } catch (e) { /* без сховища */ }
+      giftSelect.value = GIFTS[savedGift] ? savedGift : '';
       showGift();
       giftSelect.addEventListener('change', function () {
-        localStorage.setItem(GIFT_KEY, giftSelect.value);
+        try { localStorage.setItem(GIFT_KEY, giftSelect.value); } catch (e) { /* без сховища */ }
         showGift();
       });
     }

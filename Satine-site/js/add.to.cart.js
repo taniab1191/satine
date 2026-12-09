@@ -37,16 +37,6 @@
     return Number(digits) || 0;
   }
 
-  function resolveRootPrefix() {
-    const scriptEl = document.currentScript;
-    if (!scriptEl) return '';
-    const src = scriptEl.getAttribute('src') || '';
-    const idx = src.indexOf('js/');
-    return idx >= 0 ? src.slice(0, idx) : '';
-  }
-
-  const ROOT_PREFIX = resolveRootPrefix();
-
   function getTotalCount(items) {
     return items.reduce(function (sum, item) {
       return sum + (Number(item.qty) || 0);

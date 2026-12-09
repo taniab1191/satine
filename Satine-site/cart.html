@@ -92,7 +92,7 @@
       <h1 class="cart-heading">Кошик</h1>
 
 <!-- СТАН 1: КОШИК З ТОВАРАМИ -->
-      <div id="cart-filled-view">
+      <div id="cart-filled-view" hidden>
         <div class="cart-table-head clearfix" aria-hidden="true">
           <span class="cart-head-product">Продукт</span>
           <span class="cart-head-total">Разом</span>
@@ -101,7 +101,7 @@
         <!-- Сюди динамічно рендеряться товари з localStorage -->
         <div id="cart-items-list"></div>
 
-        <!-- Шаблон картки товару (використовується скриптом cart.js ) -->
+        <!-- Шаблон картки товару для cart.js -->
         <template id="cart-item-template">
         <article class="cart-item-row clearfix" data-unit-price="0">
           <div class="cart-item-left clearfix">
@@ -172,7 +172,7 @@
       </div>
 
       <!-- СТАН 2: ПОРОЖНІЙ КОШИК -->
-      <section id="cart-empty-view" class="cart-empty-box" hidden aria-live="polite">
+      <section id="cart-empty-view" class="cart-empty-box" aria-live="polite">
         <p class="cart-empty-title">Ваш кошик наразі порожній</p>
         <p class="cart-empty-text">
           Оберіть засоби догляду в каталозі, щоб додати їх до замовлення.

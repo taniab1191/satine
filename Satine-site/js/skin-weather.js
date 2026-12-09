@@ -1,6 +1,7 @@
 /* SATINÉ — Skin Weather (лаб. 4): React-віджет у кабінеті */
 (function () {
   'use strict';
+  if (!window.React || !window.ReactDOM) return;
 
   const { useState, useEffect, useRef, createElement: h } = React;
 
@@ -23,26 +24,26 @@
     return res.json();
   }
 
-  // прогноз приходить кроками по 3 год, збираємо по днях
-  function groupDailyForecast(list) {
+  // прогноз приходить кроками по 3 год (час UTC), збираємо по днях за місцевим часом міста
+  function groupDailyForecast(list, tzOffsetSec) {
     const byDay = {};
     const order = [];
 
     list.forEach(function (item) {
-      const date = item.dt_txt.slice(0, 10);
-      const hour = Number(item.dt_txt.slice(11, 13));
+      const local = new Date((item.dt + (tzOffsetSec || 0)) * 1000);
+      const date = local.toISOString().slice(0, 10);
+      const hour = local.getUTCHours();
       const w = item.weather && item.weather[0] ? item.weather[0] : { description: '', icon: '01d' };
       let day = byDay[date];
 
       if (!day) {
-        const d = new Date(date + 'T12:00:00');
         day = byDay[date] = {
           date: date,
-          label: DAY_NAMES[d.getDay()],
+          label: DAY_NAMES[local.getUTCDay()],
           min: item.main.temp_min,
           max: item.main.temp_max,
           desc: w.description,
-          icon: w.icon,
+          icon: w.icon.replace('n', 'd'),
           hourGap: Math.abs(hour - 12)
         };
         order.push(date);
@@ -95,7 +96,7 @@
         windKmh: Math.round((first.wind && first.wind.speed ? first.wind.speed : 0) * 3.6),
         description: first.weather && first.weather[0] ? first.weather[0].description : ''
       },
-      days: groupDailyForecast(fc.list)
+      days: groupDailyForecast(fc.list, fc.city && fc.city.timezone)
     };
   }
 
@@ -402,7 +403,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     const root = document.getElementById('skin-weather-root');
-    if (root && window.React && window.ReactDOM) {
+    if (root) {
       ReactDOM.createRoot(root).render(h(SkinWeatherWidget, null));
     }
   });

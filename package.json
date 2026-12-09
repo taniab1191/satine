@@ -2,7 +2,7 @@
   "name": "satine-site",
   "version": "1.0.0",
   "private": true,
-  "description": "SATINÉ — static site with a local Express server (Lab 5)",
+  "description": "SATINÉ — cosmetics site with an Express + SQLite server (Labs 1–6)",
   "main": "server/server.js",
   "scripts": {
     "start": "node server/server.js",
