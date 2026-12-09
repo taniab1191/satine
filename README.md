@@ -129,6 +129,16 @@ npm start
 
 Сайт відкривається на http://localhost:3000 (інший порт: `PORT=4000 npm start`).
 
+## React-маршрути (лаб. 6)
+
+Hash-роутинг без збірки, на тому ж React 18 з unpkg:
+
+- `js/react-hash-router.js` — маленький роутер з API як у react-router: `HashRouter`, `Routes`, `Route`, `Navigate`, `NavLink`, а також `DomNodes`, який переносить готові HTML-блоки в React (обробники подій на них лишаються).
+- `js/account-router.js` — рубрики кабінету стають адресами `#/profile`, `#/addresses`, `#/favorites`, `#/password`, `#/orders`, `#/weather`; невідома адреса веде на `#/profile`. Працюють кнопки «Назад/Вперед» і прямі посилання.
+- `js/catalog-router.js` — на `catalog/products.html` вкладки `#/all`, `#/face`, `#/body`, `#/hair` з кількістю товарів (картки мають `data-category`); змінюються заголовок вкладки та хлібні крихти.
+
+Якщо React не завантажився, сторінки працюють як раніше (звичайні вкладки кабінету й повна сітка каталогу).
+
 ## Запуск без сервера
 
 Відкрити `Satine-site/index.html` у браузері.

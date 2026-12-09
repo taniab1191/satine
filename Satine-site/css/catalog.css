@@ -122,6 +122,49 @@
   outline: none;
 }
 
+/* ================= ВКЛАДКИ КАТЕГОРІЙ (lab 6) ================= */
+.catalog-tabs {
+  margin: 0 0 40px;
+  padding-left: 75px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.catalog-tab {
+  display: inline-block;
+  margin: 0 12px 12px 0;
+  padding: 10px 22px;
+  border: 2px solid var(--olive);
+  border-radius: 999px;
+  color: var(--olive);
+  font-size: 18px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.catalog-tab:hover,
+.catalog-tab:focus-visible {
+  background-color: var(--bg-accent);
+  outline: none;
+}
+
+.catalog-tab.is-active {
+  background-color: var(--olive);
+  color: var(--bg-main);
+}
+
+.catalog-tab-count {
+  margin-left: 8px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+@media (max-width: 900px) {
+  .catalog-tabs {
+    padding-left: 0;
+  }
+}
+
 /* ================= СІТКА КАРТОК ТОВАРІВ ================= */
 .catalog-grid {
   font-size: 0;
