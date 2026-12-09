@@ -11,6 +11,7 @@ const PORT = process.env.PORT || 3000;
 const SITE_DIR = path.join(__dirname, '..', 'Satine-site');
 const COOKIE_NAME = 'satine_sid';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const REVIEWS_PER_PAGE = 3;
 
 function escapeHtml(value) {
   return String(value == null ? '' : value)
@@ -154,12 +155,130 @@ function renderAccountSummary(user) {
   );
 }
 
+function stars(n) {
+  return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+}
+
+function ratingStats() {
+  return db.ratingStats();
+}
+
+function ratingFor(stats, slug) {
+  const s = stats[slug];
+  if (!s) return { count: 0, avg: 0 };
+  return { count: s.count, avg: Math.round((s.sum / s.count) * 10) / 10 };
+}
+
+function reviewsWord(n) {
+  const d10 = n % 10, d100 = n % 100;
+  if (d10 === 1 && d100 !== 11) return 'відгук';
+  if (d10 >= 2 && d10 <= 4 && (d100 < 12 || d100 > 14)) return 'відгуки';
+  return 'відгуків';
+}
+
+function ratingLabel(r) {
+  return r.count
+    ? 'Рейтинг ' + r.avg + ' з 5, ' + r.count + ' ' + reviewsWord(r.count)
+    : 'Ще немає відгуків';
+}
+
+function renderCardRating(r) {
+  return (
+    '<div class="product-rating" aria-label="' + ratingLabel(r) + '">' +
+    '<span class="stars" aria-hidden="true">' + stars(Math.round(r.avg)) + '</span>\n' +
+    '              <span class="rating-count">(' + r.count + ')</span>' +
+    '</div>'
+  );
+}
+
+function applyCardRatings(html, stats) {
+  return html.replace(/<article class="product-card[\s\S]*?<\/article>/g, function (card) {
+    const m = card.match(/products\/([a-z0-9.-]+)\.html/i);
+    if (!m) return card;
+    const r = ratingFor(stats, m[1]);
+    return card.replace(/<div class="product-rating"[\s\S]*?<\/div>/, () => renderCardRating(r));
+  });
+}
+
+function renderRatingSummary(r) {
+  const text = r.count
+    ? r.avg.toFixed(1) + ' · ' + r.count + ' ' + reviewsWord(r.count)
+    : 'Ще немає відгуків — залиште перший';
+  return (
+    '<a class="product-rating-summary" href="#reviews" aria-label="' + ratingLabel(r) + '">' +
+    '<span class="ssr-stars" aria-hidden="true">' + stars(Math.round(r.avg)) + '</span> ' +
+    '<span class="product-rating-text">' + text + '</span></a>'
+  );
+}
+
+const EMPTY_REVIEWS_ITEM = '<li class="ssr-review ssr-review-empty">Відгуків ще немає — будьте першими!</li>';
+
+function renderReviewItem(r) {
+  const date = new Date(r.date).toLocaleDateString('uk-UA', { timeZone: 'Europe/Kyiv' });
+  return (
+    '<li class="ssr-review" data-review-id="' + escapeHtml(r.id) + '">' +
+    '<p class="ssr-review-head"><strong>' + escapeHtml(r.name) + '</strong> ' +
+    '<span class="ssr-stars" aria-label="Оцінка ' + r.rating + ' з 5">' + stars(r.rating) + '</span> ' +
+    '<time datetime="' + escapeHtml(r.date) + '">' + date + '</time></p>' +
+    '<p class="ssr-review-text">' + escapeHtml(r.text) + '</p></li>'
+  );
+}
+
+function renderReviews(req, product, user) {
+  const total = db.countReviews(product);
+  const pages = Math.max(1, Math.ceil(total / REVIEWS_PER_PAGE));
+  const page = Math.min(pages, Math.max(1, parseInt(req.query.page, 10) || 1));
+  const slice = db.pageReviews(product, REVIEWS_PER_PAGE, (page - 1) * REVIEWS_PER_PAGE);
+
+  const items = slice.length ? slice.map(renderReviewItem).join('') : EMPTY_REVIEWS_ITEM;
+
+  let nav = '';
+  if (pages > 1) {
+    nav = '<nav class="ssr-pages" aria-label="Сторінки відгуків">';
+    for (let i = 1; i <= pages; i++) {
+      nav += i === page
+        ? '<span class="ssr-page is-current" aria-current="page">' + i + '</span>'
+        : '<a class="ssr-page" href="?page=' + i + '#reviews">' + i + '</a>';
+    }
+    nav += '</nav>';
+  }
+
+  const errors = { name: 'Вкажіть ім’я (2–40 символів).', text: 'Відгук має містити 5–500 символів.', rating: 'Оберіть оцінку від 1 до 5.' };
+  const status = req.query.error && errors[req.query.error]
+    ? '<p class="ssr-form-status is-error" role="alert">' + errors[req.query.error] + '</p>'
+    : req.query.added ? '<p class="ssr-form-status is-success" role="status">Дякуємо! Відгук додано.</p>' : '';
+
+  // зірки в зворотному порядку, бо CSS підсвічує через ~ (наступних сусідів)
+  const starInputs = [5, 4, 3, 2, 1].map(function (n) {
+    const id = 'rate-' + n;
+    return '<input type="radio" id="' + id + '" name="rating" value="' + n + '"' + (n === 5 ? ' checked' : '') + ' />' +
+      '<label for="' + id + '" title="' + n + ' з 5">★<span class="visually-hidden">' + n + ' з 5</span></label>';
+  }).join('');
+
+  return (
+    '<section id="reviews" class="ssr-reviews" aria-labelledby="reviews-title"' +
+    ' data-product="' + escapeHtml(product) + '" data-page="' + page + '" data-pages="' + pages + '"' +
+    ' data-limit="' + REVIEWS_PER_PAGE + '" data-total="' + total + '">' +
+    '<h2 id="reviews-title" class="ssr-reviews-title">Відгуки (' + total + ')</h2>' +
+    '<ul class="ssr-review-list">' + items + '</ul>' + nav +
+    '<form class="ssr-review-form" action="/api/reviews" method="post">' +
+    '<input type="hidden" name="product" value="' + escapeHtml(product) + '" />' +
+    status +
+    '<label class="ssr-label">Ім’я <input name="name" class="ssr-input" required minlength="2" maxlength="40" value="' + escapeHtml(user ? user.name : '') + '" /></label>' +
+    '<fieldset class="ssr-star-input"><legend class="ssr-label">Оцінка</legend>' +
+    '<div class="ssr-star-row">' + starInputs + '</div></fieldset>' +
+    '<label class="ssr-label">Відгук <textarea name="text" class="ssr-input" rows="3" required minlength="5" maxlength="500"></textarea></label>' +
+    '<button type="submit" class="ssr-btn">Надіслати відгук</button>' +
+    '</form></section>'
+  );
+}
+
 function sendPage(res, file, transform) {
   fs.readFile(path.join(SITE_DIR, file), 'utf8', function (err, html) {
     if (err) return res.status(404).send('Not found');
     html = html.replace('</head>', '  <link rel="stylesheet" href="/css/server.css" />\n</head>');
     res.set('Cache-Control', 'no-store');
-    res.type('html').send(transform(html));
+    res.type('html').send(applyCardRatings(transform(html), ratingStats()));
   });
 }
 
@@ -224,6 +343,29 @@ app.get('/api/me', function (req, res) {
   res.json({ user: publicUser(user) });
 });
 
+function isProduct(slug) {
+  return /^[a-z0-9.-]+$/i.test(slug) && fs.existsSync(path.join(SITE_DIR, 'products', slug + '.html'));
+}
+
+// звичайна HTML-форма: після збереження redirect назад на сторінку товару
+app.post('/api/reviews', function (req, res) {
+  const product = String(req.body.product || '');
+  if (!isProduct(product)) return res.status(400).send('Невідомий продукт.');
+  const back = '/products/' + product + '.html';
+  const name = String(req.body.name || '').trim();
+  const text = String(req.body.text || '').trim();
+  const rating = parseInt(req.body.rating, 10);
+
+  let error = null;
+  if (name.length < 2 || name.length > 40) error = 'name';
+  else if (!(rating >= 1 && rating <= 5)) error = 'rating';
+  else if (text.length < 5 || text.length > 500) error = 'text';
+  if (error) return res.redirect(303, back + '?error=' + error + '#reviews');
+
+  db.insertReview({ id: crypto.randomUUID(), product, name, rating, text, date: new Date().toISOString() });
+  res.redirect(303, back + '?added=1#reviews');
+});
+
 app.get(['/', '/index.html'], function (req, res) {
   const user = currentUser(req);
   sendPage(res, 'index.html', (html) => html.replace('<!--SSR:greeting-->', () => renderGreeting(req, user)));
@@ -238,6 +380,23 @@ app.get('/account.html', function (req, res) {
       .replace('<!--SSR:logout-->',
         '<form class="ssr-logout-form" action="/api/logout" method="post">' +
         '<button type="submit" class="ssr-btn">Вийти з акаунту</button></form>'));
+});
+
+app.get('/products/:slug.html', function (req, res, next) {
+  const slug = req.params.slug;
+  const file = path.join('products', slug + '.html');
+  if (!/^[a-z0-9.-]+$/i.test(slug) || !fs.existsSync(path.join(SITE_DIR, file))) return next();
+  const user = currentUser(req);
+  const rating = ratingFor(ratingStats(), slug);
+  sendPage(res, file, (html) => html
+    .replace('<!--SSR:rating-->', () => renderRatingSummary(rating))
+    .replace('<!--SSR:reviews-->', () => renderReviews(req, slug, user)));
+});
+
+app.get(/^\/catalog\/[a-z0-9/-]+\.html$/i, function (req, res, next) {
+  const file = path.normalize(req.path.slice(1));
+  if (!file.startsWith('catalog' + path.sep) || !fs.existsSync(path.join(SITE_DIR, file))) return next();
+  sendPage(res, file, (html) => html);
 });
 
 app.use(express.static(SITE_DIR));

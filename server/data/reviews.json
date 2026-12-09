@@ -1,0 +1,58 @@
+[
+  {
+    "id": "r1",
+    "product": "face.cream",
+    "name": "Ірина",
+    "rating": 5,
+    "text": "Легкий крем, швидко вбирається, шкіра зволожена весь день.",
+    "date": "2026-11-02T10:15:00.000Z"
+  },
+  {
+    "id": "r2",
+    "product": "face.cream",
+    "name": "Марта",
+    "rating": 4,
+    "text": "Приємна текстура, але хотілося б більший об'єм.",
+    "date": "2026-11-10T18:40:00.000Z"
+  },
+  {
+    "id": "r3",
+    "product": "face.cream",
+    "name": "Олег",
+    "rating": 5,
+    "text": "Купував дружині — у захваті, вже друга баночка.",
+    "date": "2026-11-21T08:05:00.000Z"
+  },
+  {
+    "id": "r4",
+    "product": "face.cream",
+    "name": "Софія",
+    "rating": 5,
+    "text": "Добре лягає під макіяж, не скочується.",
+    "date": "2026-12-01T14:30:00.000Z"
+  },
+  {
+    "id": "cbc237c7-c9bc-45e1-b94f-3df357244b74",
+    "product": "cleansing.gel",
+    "name": "Таня Бойко",
+    "rating": 5,
+    "text": "testing",
+    "date": "2026-12-08T17:47:16.153Z"
+  },
+  {
+    "id": "81e606af-e7c6-4011-a330-f352682f9b3f",
+    "product": "cleansing.gel",
+    "name": "Таня Бойко",
+    "rating": 4,
+    "text": "testing",
+    "date": "2026-12-08T17:47:26.790Z"
+  },
+  {
+    "id": "c8f3d0db-e2eb-4f20-a2fd-fb9c68bd5c1f",
+    "product": "cleansing.gel",
+    "name": "Таня Бойко",
+    "rating": 1,
+    "text": "testing",
+    "date": "2026-12-08T18:18:06.464Z"
+  }
+]
