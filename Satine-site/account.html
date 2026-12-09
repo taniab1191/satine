@@ -153,6 +153,18 @@
               </span>
               <span class="acc-nav-label">Історія замовлень</span>
             </button>
+            <button type="button" class="account-nav-btn" data-section="sec-weather" role="tab" aria-selected="false">
+              <span class="acc-nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36" width="28" height="28">
+                  <circle cx="18" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/>
+                  <line x1="18" y1="3" x2="18" y2="7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                  <line x1="18" y1="29" x2="18" y2="33" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                  <line x1="3" y1="18" x2="7" y2="18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                  <line x1="29" y1="18" x2="33" y2="18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="acc-nav-label">Skin Weather</span>
+            </button>
 
           </nav>
         </aside>
@@ -440,6 +452,10 @@
               </table>
             </div>
           </section>
+          <!-- 6. Skin Weather (лаб. 4, React) -->
+          <section id="sec-weather" class="account-section" role="tabpanel">
+            <div id="skin-weather-root"></div>
+          </section>
 
         </div>
       </div>
@@ -452,6 +468,9 @@
     </div>
   </main>
 
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin defer></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin defer></script>
+  <script src="js/skin-weather.js" defer></script>
   <script src="js/add.to.cart.js"></script>
   <script src="js/accaount.js" defer></script>
   <script src="js/favorites.js"></script>

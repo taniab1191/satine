@@ -547,3 +547,287 @@
     margin-right: 0;
   }
 }
+
+
+/* ================= SKIN WEATHER (ЛАБ. №4) ================= */
+.sw-search-form {
+  margin-bottom: 20px;
+}
+
+.sw-search-row {
+  max-width: 560px;
+}
+
+.sw-city-input {
+  float: left;
+  width: 64%;
+}
+
+.sw-search-btn {
+  float: right;
+  width: 33%;
+  padding: 10px 14px;
+}
+
+.sw-state-box {
+  background-color: var(--bg-main);
+  border: 1px solid rgba(48, 47, 40, 0.25);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.sw-error-box {
+  border-color: #8B2E2E;
+}
+
+.sw-error-title {
+  font-family: 'Alegreya SC', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #8B2E2E;
+  margin-bottom: 6px;
+}
+
+.sw-state-text {
+  font-size: 14px;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+
+.sw-loader {
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 10px;
+  border: 3px solid rgba(96, 99, 72, 0.25);
+  border-top-color: var(--olive);
+  border-radius: 50%;
+  animation: sw-spin 0.8s linear infinite;
+}
+
+@keyframes sw-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sw-current-card {
+  background-color: var(--bg-main);
+  border: 2px solid var(--olive);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.sw-current-main {
+  float: left;
+  width: 60%;
+}
+
+.sw-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--olive);
+  margin-bottom: 4px;
+}
+
+.sw-city-heading {
+  font-family: 'Alegreya SC', serif;
+  font-size: 24px;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.sw-temp-big {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.sw-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.sw-metrics-grid {
+  float: right;
+  width: 36%;
+}
+
+.sw-metric-item {
+  background-color: #EBE6DA;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+
+.sw-metric-item:last-child {
+  margin-bottom: 0;
+}
+
+.sw-metric-label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.sw-metric-val {
+  font-size: 16px;
+  color: var(--text-dark);
+}
+
+.sw-forecast-list {
+  margin-bottom: 12px;
+}
+
+.sw-day-card {
+  float: left;
+  width: 18.4%;
+  margin-right: 2%;
+  background-color: var(--bg-main);
+  border: 1px solid rgba(48, 47, 40, 0.22);
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.sw-day-card:last-child {
+  margin-right: 0;
+}
+
+.sw-day-name {
+  font-family: 'Alegreya SC', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.sw-day-date {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.sw-day-icon {
+  display: block;
+  margin: 0 auto 4px;
+}
+
+.sw-day-temps {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.sw-day-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.sw-tip-item {
+  background-color: var(--bg-main);
+  border-left: 4px solid var(--olive);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+
+.sw-tip-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--bg-main);
+  background-color: var(--olive);
+  border-radius: 10px;
+  padding: 2px 8px;
+  margin-bottom: 4px;
+}
+
+.sw-tip-text {
+  font-size: 14px;
+  color: var(--text-dark);
+}
+
+.sw-routine-cta {
+  margin-top: 14px;
+}
+
+.sw-routine-note {
+  float: left;
+  max-width: 68%;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding-top: 6px;
+}
+
+.sw-routine-cta .account-btn {
+  float: right;
+}
+
+@media (max-width: 960px) {
+  .sw-city-input,
+  .sw-search-btn,
+  .sw-current-main,
+  .sw-metrics-grid,
+  .sw-routine-note,
+  .sw-routine-cta .account-btn {
+    float: none;
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .sw-day-card {
+    float: none;
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+}
+/* швидкий вибір міста */
+.sw-city-chips {
+  margin: 10px 0 0;
+}
+
+.sw-chip {
+  display: inline-block;
+  margin: 0 8px 8px 0;
+  padding: 6px 14px;
+  border: 1px solid rgba(48, 47, 40, 0.35);
+  border-radius: 999px;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-dark);
+  cursor: pointer;
+}
+
+.sw-chip.is-active,
+.sw-chip:hover {
+  background-color: var(--text-dark);
+  color: var(--bg-main);
+}
+
+.sw-chip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.sw-day-emoji {
+  font-size: 30px;
+  line-height: 44px;
+}
+
+.sw-demo-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
