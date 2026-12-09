@@ -100,11 +100,17 @@ server/
 
 На всіх цих сторінках у картках товарів (`.product-rating`) підставляються справжні зірки й кількість відгуків (`applyCardRatings`).
 
-### Відгуки
+### REST API (лаб. 6)
 
 | Метод | Шлях | Що робить |
 |---|---|---|
-| POST | `/api/reviews` | product, name (2–40), rating (1–5), text (5–500) з HTML-форми → запис у таблицю `reviews` і редірект 303 на сторінку товару з `?added=1` або `?error=name\|rating\|text` |
+| GET | `/api/reviews?product=&page=&limit=` | відгуки товару в JSON + `pagination` (page, limit, total, pages, hasMore) і `rating` (average, count) |
+| GET | `/api/reviews/fragment?product=&page=&limit=` | ті самі відгуки готовими `<li>`; дані сторінки в заголовках `X-Total-Count`, `X-Page`, `X-Has-More`, `X-Rating-Average` |
+| POST | `/api/reviews` | product, name (2–40), rating (1–5), text (5–500). HTML-форма → редірект 303 на товар з `?added=1` або `?error=…`; JSON → `201` з відгуком, новим рейтингом і готовим HTML (або `400` з `error` і `field`) |
+| GET | `/api/favorites` | обрані поточного користувача (401 для гостя) |
+| POST | `/api/favorites` | url (`products/….html`), title, price, img, action (`add` / `remove` / `toggle`, за замовчуванням toggle) → `{ url, active, favorites }` |
+
+`js/favorites.js`: гість зберігає обрані лише в localStorage; після входу локальний список доливається на сервер, а далі кожне ♡ / «Видалити» надсилається на `/api/favorites`, тож обрані однакові в різних браузерах.
 
 Стартові відгуки беруться з `server/data/reviews.json` під час першого запуску.
 
