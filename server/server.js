@@ -1,4 +1,4 @@
-// SATINÉ — локальний сервер (лаб. 5): Express + SQLite (див. db.js)
+// SATINÉ — локальний сервер (лаб. 5–6): Express + SQLite (див. db.js)
 'use strict';
 
 const express = require('express');
@@ -270,7 +270,8 @@ function renderReviews(req, product, user) {
     '<div class="ssr-star-row">' + starInputs + '</div></fieldset>' +
     '<label class="ssr-label">Відгук <textarea name="text" class="ssr-input" rows="3" required minlength="5" maxlength="500"></textarea></label>' +
     '<button type="submit" class="ssr-btn">Надіслати відгук</button>' +
-    '</form></section>'
+    '</form></section>' +
+    '<script src="/js/reviews.js" defer></script>'
   );
 }
 
