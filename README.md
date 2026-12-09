@@ -73,7 +73,8 @@ Satine-site/
 package.json
 server/
 ├── server.js   Express: JSON / urlencoded, роздача Satine-site/ як статики, порт PORT або 3000
-└── db.js       SQLite (вбудований node:sqlite): таблиці users, sessions, reviews, favorites
+├── db.js       SQLite (вбудований node:sqlite): таблиці users, sessions, reviews, favorites
+└── openapi.js  OpenAPI 3.0 опис усіх /api-маршрутів
 ```
 
 ### Авторизація
@@ -117,6 +118,10 @@ server/
 Стартові відгуки беруться з `server/data/reviews.json` під час першого запуску.
 
 Усі дані користувача екрануються (`escapeHtml`). Відкриті як файл, сторінки показують статичний варіант (маркери — звичайні коментарі).
+
+### Документація API
+
+Swagger UI — http://localhost:3000/api/docs (можна виконувати запити прямо зі сторінки, cookie сесії передається). Сама специфікація — `/api/openapi.json`.
 
 База створюється автоматично в `server/data/satine.db` під час першого запуску. `css/server.css` — стилі для блоків, які вставляє сервер.
 

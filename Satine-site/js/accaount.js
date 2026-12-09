@@ -46,7 +46,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    // 1. Перемикання 5 рубрик акаунту (подія click)
+    // 1. Перемикання рубрик акаунту (подія click)
     const navButtons = document.querySelectorAll('.account-nav-btn');
     const sections = document.querySelectorAll('.account-section');
 
