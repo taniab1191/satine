@@ -2,76 +2,141 @@
 (function () {
   'use strict';
 
-  const { useState, useEffect, createElement: h } = React;
+  const { useState, useEffect, useRef, createElement: h } = React;
+
+  const OWM_API_KEY = '85fbb44f633e9b0581cbf8d6b5c4fbba';
+  const OWM_BASE = 'https://api.openweathermap.org';
+  const REQUEST_TIMEOUT_MS = 8000;
 
   const CITIES = ['Kyiv', 'Lviv', 'Odesa', 'Dnipro', 'Kharkiv'];
   const DAY_NAMES = ['НД', 'ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ'];
 
-  // поки що тестові дані замість OpenWeatherMap
-  const MOCK = {
-    kyiv: { name: 'Київ', temp: 3, feels: -1, humidity: 82, wind: 18, desc: 'хмарно',
-      days: [[4, -1, '☁️', 'хмарно'], [2, -3, '🌨️', 'сніг'], [1, -4, '🌥️', 'мінлива хмарність'], [3, -2, '☁️', 'хмарно'], [5, 0, '🌧️', 'дощ']] },
-    lviv: { name: 'Львів', temp: 2, feels: -2, humidity: 88, wind: 14, desc: 'туман',
-      days: [[3, -2, '🌫️', 'туман'], [2, -3, '☁️', 'хмарно'], [4, -1, '🌧️', 'дощ'], [3, 0, '🌧️', 'дощ'], [1, -4, '🌨️', 'сніг']] },
-    odesa: { name: 'Одеса', temp: 7, feels: 3, humidity: 74, wind: 26, desc: 'вітряно',
-      days: [[8, 3, '🌥️', 'мінлива хмарність'], [7, 2, '💨', 'вітряно'], [9, 4, '☀️', 'ясно'], [8, 3, '☁️', 'хмарно'], [6, 1, '🌧️', 'дощ']] },
-    dnipro: { name: 'Дніпро', temp: 1, feels: -4, humidity: 36, wind: 21, desc: 'ясно',
-      days: [[2, -5, '☀️', 'ясно'], [0, -6, '☀️', 'ясно'], [1, -4, '🌥️', 'мінлива хмарність'], [3, -2, '☁️', 'хмарно'], [2, -3, '🌨️', 'сніг']] },
-    kharkiv: { name: 'Харків', temp: -2, feels: -7, humidity: 79, wind: 16, desc: 'сніг',
-      days: [[-1, -6, '🌨️', 'сніг'], [-2, -8, '☁️', 'хмарно'], [0, -5, '🌥️', 'мінлива хмарність'], [1, -4, '☁️', 'хмарно'], [-1, -6, '🌨️', 'сніг']] }
-  };
+  function httpError(status) {
+    const err = new Error('HTTP_' + status);
+    err.status = status;
+    return err;
+  }
 
-  // заглушка запиту: та сама форма даних, що буде з API
-  function fetchWeatherMock(city) {
-    return new Promise(function (resolve, reject) {
-      window.setTimeout(function () {
-        const data = MOCK[city.trim().toLowerCase()];
-        if (!data) {
-          reject(new Error('NOT_FOUND'));
-          return;
-        }
-        const today = new Date();
-        resolve({
-          current: {
-            cityName: data.name,
-            country: 'UA',
-            temp: data.temp,
-            feelsLike: data.feels,
-            humidity: data.humidity,
-            windKmh: data.wind,
-            description: data.desc
-          },
-          days: data.days.map(function (d, i) {
-            const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
-            const iso = date.getFullYear() + '-' +
-              String(date.getMonth() + 1).padStart(2, '0') + '-' +
-              String(date.getDate()).padStart(2, '0');
-            return { date: iso, label: DAY_NAMES[date.getDay()], max: d[0], min: d[1], icon: d[2], desc: d[3] };
-          })
-        });
-      }, 700);
+  async function getJson(url, signal) {
+    const res = await fetch(url, { signal: signal });
+    if (!res.ok) throw httpError(res.status);
+    return res.json();
+  }
+
+  // прогноз приходить кроками по 3 год, збираємо по днях
+  function groupDailyForecast(list) {
+    const byDay = {};
+    const order = [];
+
+    list.forEach(function (item) {
+      const date = item.dt_txt.slice(0, 10);
+      const hour = Number(item.dt_txt.slice(11, 13));
+      const w = item.weather && item.weather[0] ? item.weather[0] : { description: '', icon: '01d' };
+      let day = byDay[date];
+
+      if (!day) {
+        const d = new Date(date + 'T12:00:00');
+        day = byDay[date] = {
+          date: date,
+          label: DAY_NAMES[d.getDay()],
+          min: item.main.temp_min,
+          max: item.main.temp_max,
+          desc: w.description,
+          icon: w.icon,
+          hourGap: Math.abs(hour - 12)
+        };
+        order.push(date);
+        return;
+      }
+
+      day.min = Math.min(day.min, item.main.temp_min);
+      day.max = Math.max(day.max, item.main.temp_max);
+      // іконка та опис — ближче до полудня
+      if (Math.abs(hour - 12) < day.hourGap) {
+        day.hourGap = Math.abs(hour - 12);
+        day.desc = w.description;
+        day.icon = w.icon.replace('n', 'd');
+      }
     });
+
+    return order.slice(0, 5).map(function (date) { return byDay[date]; });
+  }
+
+  async function fetchWeather(city, signal) {
+    const geo = await getJson(
+      OWM_BASE + '/geo/1.0/direct?q=' + encodeURIComponent(city) +
+        '&limit=1&appid=' + OWM_API_KEY,
+      signal
+    );
+    if (!Array.isArray(geo) || geo.length === 0) {
+      const err = new Error('NOT_FOUND');
+      err.code = 'NOT_FOUND';
+      throw err;
+    }
+
+    const place = geo[0];
+    const fc = await getJson(
+      OWM_BASE + '/data/2.5/forecast?lat=' + place.lat + '&lon=' + place.lon +
+        '&units=metric&lang=uk&appid=' + OWM_API_KEY,
+      signal
+    );
+    if (!fc || !Array.isArray(fc.list) || fc.list.length === 0) {
+      throw new Error('EMPTY_FORECAST');
+    }
+
+    const first = fc.list[0];
+    return {
+      current: {
+        cityName: (place.local_names && place.local_names.uk) || place.name,
+        country: place.country || '',
+        temp: first.main.temp,
+        feelsLike: first.main.feels_like,
+        humidity: first.main.humidity,
+        windKmh: Math.round((first.wind && first.wind.speed ? first.wind.speed : 0) * 3.6),
+        description: first.weather && first.weather[0] ? first.weather[0].description : ''
+      },
+      days: groupDailyForecast(fc.list)
+    };
+  }
+
+  function describeError(err, timedOut) {
+    if (timedOut) {
+      return { title: 'Час очікування вичерпано', message: 'Сервіс погоди не відповів за ' + REQUEST_TIMEOUT_MS / 1000 + ' с. Перевірте з’єднання і спробуйте ще раз.' };
+    }
+    if (err.code === 'NOT_FOUND') {
+      return { title: 'Місто не знайдено', message: 'Перевірте назву міста латиницею (наприклад, Kyiv або Lviv).' };
+    }
+    if (err.status === 401) {
+      return { title: 'Недійсний API-ключ', message: 'OpenWeatherMap не прийняв ключ. Перевірте OWM_API_KEY у js/skin-weather.js.' };
+    }
+    if (err.status === 429) {
+      return { title: 'Забагато запитів', message: 'Ліміт запитів до OpenWeatherMap вичерпано, спробуйте за хвилину.' };
+    }
+    if (err.status) {
+      return { title: 'Помилка сервісу погоди', message: 'OpenWeatherMap повернув помилку ' + err.status + '. Спробуйте пізніше.' };
+    }
+    return { title: 'Немає зв’язку з сервісом погоди', message: 'Не вдалося отримати дані. Перевірте Інтернет і спробуйте ще раз.' };
   }
 
   function buildSkincareTips(weather) {
     const tips = [];
 
     if (weather.temp <= 5) {
-      tips.push({ tag: 'Холод', text: 'Низька температура може посилювати сухість шкіри — обирайте м’яке очищення та живильні текстури.' });
+      tips.push({ tag: 'Холод', text: 'Низька температура може посилювати сухість шкіри — обирайте м’яке очищення та живильні текстури для захисту бар’єра.' });
     } else if (weather.temp >= 25) {
-      tips.push({ tag: 'Спека', text: 'У теплу погоду комфортніші легкі текстури, делікатне очищення та сонцезахист удень.' });
+      tips.push({ tag: 'Спека', text: 'У теплу погоду комфортніші легкі текстури, делікатне очищення та обов’язковий сонцезахист удень.' });
     } else {
-      tips.push({ tag: 'Баланс', text: 'Помірна температура сприятлива для базового зволоження та підтримки захисного бар’єра.' });
+      tips.push({ tag: 'Баланс', text: 'Помірна температура сприятлива для базового зволоження та підтримки природного захисного бар’єра шкіри.' });
     }
 
     if (weather.humidity < 40) {
-      tips.push({ tag: 'Сухе повітря', text: 'Знижена вологість сприяє втраті вологи — додайте зволожувальні засоби.' });
+      tips.push({ tag: 'Сухе повітря', text: 'Знижена вологість сприяє втраті вологи — додайте зволожувальні засоби та підтримуйте комфорт шкіри.' });
     } else if (weather.humidity > 75) {
-      tips.push({ tag: 'Вологість', text: 'Висока вологість — багатьом шкірам комфортніші неважкі текстури.' });
+      tips.push({ tag: 'Вологість', text: 'Висока вологість повітря — багатьом шкірам комфортніші неважкі текстури без перевантаження.' });
     }
 
     if (weather.windKmh >= 20) {
-      tips.push({ tag: 'Вітер', text: 'Помітний вітер може викликати подразнення — зробіть акцент на захисті бар’єра.' });
+      tips.push({ tag: 'Вітер', text: 'Помітний вітер може викликати подразнення та сухість — зробіть акцент на делікатному догляді та захисті бар’єра.' });
     }
 
     return tips.slice(0, 3);
@@ -156,7 +221,7 @@
       h(
         'div',
         { className: 'sw-current-main' },
-        h('p', { className: 'sw-kicker' }, 'SKIN WEATHER'),
+        h('p', { className: 'sw-kicker' }, 'LIVE SKIN WEATHER'),
         h('h3', { className: 'sw-city-heading' }, w.cityName + (w.country ? ', ' + w.country : '')),
         h('p', { className: 'sw-temp-big' }, Math.round(w.temp) + '°C'),
         h('p', { className: 'sw-desc' }, w.description + ' · Відчувається як ' + Math.round(w.feelsLike) + '°C')
@@ -186,7 +251,13 @@
       { className: 'sw-day-card' },
       h('p', { className: 'sw-day-name' }, day.label),
       h('p', { className: 'sw-day-date' }, day.date.slice(5)),
-      h('span', { className: 'sw-day-icon sw-day-emoji', role: 'img', 'aria-label': day.desc }, day.icon),
+      h('img', {
+        className: 'sw-day-icon',
+        src: 'https://openweathermap.org/img/wn/' + day.icon + '.png',
+        alt: day.desc,
+        width: 44,
+        height: 44
+      }),
       h('p', { className: 'sw-day-temps' }, Math.round(day.max) + '° / ' + Math.round(day.min) + '°'),
       h('p', { className: 'sw-day-desc' }, day.desc)
     );
@@ -241,38 +312,55 @@
     const [weather, setWeather] = useState(null);
     const [days, setDays] = useState([]);
 
-    function loadWeather(city) {
+    const controllerRef = useRef(null);
+
+    async function loadWeather(city) {
       const query = (city || '').trim();
       if (!query) {
         setError({ title: 'Порожній запит', message: 'Введіть назву міста для отримання прогнозу.' });
         return;
       }
 
+      // новий запит скасовує попередній
+      if (controllerRef.current) controllerRef.current.abort();
+      const controller = new AbortController();
+      controllerRef.current = controller;
+
+      let timedOut = false;
+      const timer = window.setTimeout(function () {
+        timedOut = true;
+        controller.abort();
+      }, REQUEST_TIMEOUT_MS);
+
       setLoading(true);
       setError(null);
 
-      fetchWeatherMock(query)
-        .then(function (data) {
-          setWeather(data.current);
-          setDays(data.days);
-          setActiveCity(query);
-          setCityInput(query);
-        })
-        .catch(function () {
-          setWeather(null);
-          setDays([]);
-          setError({
-            title: 'Місто не знайдено',
-            message: 'Поки що доступні тестові дані для: ' + CITIES.join(', ') + '.'
-          });
-        })
-        .finally(function () {
+      try {
+        const data = await fetchWeather(query, controller.signal);
+        setWeather(data.current);
+        setDays(data.days);
+        setActiveCity(query);
+        setCityInput(query);
+      } catch (err) {
+        if (err.name === 'AbortError' && !timedOut) return;
+        setWeather(null);
+        setDays([]);
+        setActiveCity(query);
+        setError(describeError(err, timedOut));
+      } finally {
+        window.clearTimeout(timer);
+        if (controllerRef.current === controller) {
+          controllerRef.current = null;
           setLoading(false);
-        });
+        }
+      }
     }
 
     useEffect(function () {
       loadWeather('Kyiv');
+      return function () {
+        if (controllerRef.current) controllerRef.current.abort();
+      };
     }, []);
 
     function handleSubmit(e) {
@@ -299,8 +387,7 @@
       'div',
       { className: 'sw-widget' },
       h('h2', { className: 'account-section-title' }, 'Skin Weather'),
-      h('p', { className: 'account-section-desc' }, 'Прогноз погоди на кілька днів та підказки з догляду SATINÉ.'),
-      h('p', { className: 'sw-demo-note' }, 'Демо-режим: показано тестові дані, підключення до OpenWeatherMap буде додано далі.'),
+      h('p', { className: 'account-section-desc' }, 'Прогноз погоди на 5 днів від OpenWeatherMap та підказки з догляду SATINÉ.'),
       h(SearchBar, {
         cityInput: cityInput,
         activeCity: activeCity,
